@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RFEJXE7CET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RFEJXE7CET');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>高價豆限量預購 ｜ KAFE' 卡啡 2.0</title>
+<meta name="description" content="KAFE' 卡啡珍稀高價批次限量預購室。預約烘焙保留配額，折扣與運費比照一般豆款；準備出貨前會寄信通知，可補下一般豆合併出貨省運費。">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F1EA;
+  --card:#FFFFFF;
+  --card-subtle:#FBF8F4;
+  --ink:#1F1713;
+  --ink-light:#5C4F46;
+  --ink-faint:#94857A;
+  --accent:#9E5F26;
+  --accent-mid:#B87333;
+  --gold:#D8A252;
+  --gold-soft:#FBF2E3;
+  --gold-border:#E9CFA2;
+  --green:#2E7D32;
+  --green-bg:#EBF5EC;
+  --green-border:#B9DFBC;
+  --red:#B84233;
+  --red-bg:#FDEEEA;
+  --border:#E5DAD0;
+  --border-light:#F1E9E0;
+  --shadow-sm:0 3px 14px rgba(31,23,19,.06);
+  --shadow-md:0 10px 28px rgba(31,23,19,.10);
+  --seven:#E95504;
+  --seven-bg:#FFF7F2;
+  --seven-border:#FCD8C5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── Top Nav ── */
+.topnav{
+  background:#1A130E;
+  border-bottom:1px solid rgba(216,162,82,.22);
+  padding:11px 16px;
+}
+.topnav-inner{
+  max-width:680px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand-mini{
+  color:#FAF5EE;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:baseline;
+  gap:6px;
+  white-space:nowrap;
+}
+.brand-mini strong{font-family:'Playfair Display',serif;font-style:italic;font-size:21px;color:var(--gold)}
+.brand-mini span{font-size:13px;font-weight:700;letter-spacing:1.5px}
+.topnav-links{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.topnav-links a{
+  color:rgba(250,245,238,.82);
+  text-decoration:none;
+  font-size:12.5px;
+  font-weight:500;
+}
+.topnav-links a:hover{color:var(--gold)}
+
+/* ── Hero ── */
+.hero{
+  position:relative;
+  background:radial-gradient(circle at 50% -15%,#443124,#1B130E 78%);
+  padding:44px 20px 38px;
+  text-align:center;
+  color:#FAF5EE;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 50% 25%,rgba(216,162,82,.2),transparent 70%);
+}
+.hero *{position:relative}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:11px;
+  letter-spacing:2.5px;
+  color:var(--gold);
+  border:1px solid rgba(216,162,82,.45);
+  padding:4px 14px;
+  border-radius:99px;
+  margin-bottom:14px;
+}
+.hero h1{
+  font-family:'Playfair Display','Noto Sans TC',serif;
+  font-size:clamp(26px,5.2vw,36px);
+  font-weight:700;
+  line-height:1.25;
+  margin-bottom:10px;
+}
+.hero h1 span{color:var(--gold)}
+.hero-sub{
+  font-size:14px;
+  color:rgba(250,245,238,.8);
+  max-width:520px;
+  margin:0 auto 18px;
+  line-height:1.75;
+}
+.status-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:13px;
+  font-weight:700;
+  padding:7px 16px;
+  border-radius:99px;
+  border:1px solid transparent;
+}
+.status-chip.open{background:rgba(46,125,50,.25);border-color:#7BC87F;color:#D8F5DA}
+.status-chip.upcoming{background:rgba(216,162,82,.2);border-color:var(--gold);color:#FBE5BC}
+.status-chip.paused,.status-chip.closed,.status-chip.sold_out{background:rgba(184,66,51,.25);border-color:#E8958A;color:#FFE1DC}
+.status-chip.loading{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#EDE4D9}
+.status-dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.status-chip.open .status-dot{box-shadow:0 0 8px currentColor}
+
+.hero-meta{
+  max-width:600px;
+  margin:18px auto 0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.hm-item{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(216,162,82,.2);
+  border-radius:10px;
+  padding:10px 8px;
+}
+.hm-k{font-size:10.5px;color:rgba(250,245,238,.6);letter-spacing:1px}
+.hm-v{font-size:12.5px;font-weight:700;color:#FAF0DF;margin-top:2px;line-height:1.35}
+
+/* ── Main ── */
+.container{max-width:680px;margin:0 auto;padding:18px 16px 128px}
+
+.announce-bar{
+  background:var(--gold-soft);
+  border:1.5px solid var(--gold-border);
+  color:#6A4519;
+  border-radius:12px;
+  padding:12px 15px;
+  font-size:13.5px;
+  margin-bottom:16px;
+  display:none;
+  line-height:1.65;
+}
+.announce-bar.show{display:block}
+
+.preview-bar{
+  display:none;
+  background:#2C2420;
+  color:#FAF5EE;
+  border-radius:10px;
+  padding:8px 12px;
+  font-size:12px;
+  margin-bottom:14px;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.preview-bar.show{display:flex}
+
+.state-card{
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:16px;
+  padding:28px 22px;
+  text-align:center;
+  box-shadow:var(--shadow-sm);
+  margin:14px 0 22px;
+  display:none;
+}
+.state-card.show{display:block}
+.state-icon{font-size:44px;margin-bottom:8px}
+.state-title{font-size:19px;font-weight:900;margin-bottom:8px;color:var(--ink)}
+.state-desc{font-size:14px;color:var(--ink-light);line-height:1.75;max-width:460px;margin:0 auto 18px}
+.btn-back-home{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--ink);
+  color:#FAF5EE;
+  text-decoration:none;
+  font-size:13.5px;
+  font-weight:700;
+  padding:10px 20px;
+  border-radius:99px;
+}
+.btn-back-home:hover{background:#433227}
+
+/* ── How it works ── */
+.flow-box{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px 18px;
+  margin-bottom:20px;
+  box-shadow:var(--shadow-sm);
+}
+.flow-title{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:1px;margin-bottom:10px}
+.flow-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.flow-step{background:var(--card-subtle);border:1px solid var(--border-light);border-radius:10px;padding:10px}
+.flow-num{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:800;margin-bottom:4px}
+.flow-step b{display:block;font-size:12.5px;margin-bottom:2px}
+.flow-step span{font-size:11.5px;color:var(--ink-light);line-height:1.45;display:block}
+
+/* ── Section Header ── */
+.section-header{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 11px;gap:10px}
+.section-title{font-size:16px;font-weight:900;color:var(--ink)}
+.section-hint{font-size:11.5px;color:var(--ink-faint)}
+
+/* ── Product Cards ── */
+.product-card{
+  position:relative;
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:14px;
+  padding:16px 16px 14px;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  box-shadow:var(--shadow-sm);
+  transition:border-color .18s,box-shadow .18s;
+}
+.product-card.has-qty{border-color:var(--accent-mid);box-shadow:0 4px 18px rgba(158,95,38,.14)}
+.product-card.oos{opacity:.68;background:#F9F6F2}
+.product-card.has-desc .product-info{padding-right:24px}
+
+.desc-icon{
+  position:absolute;
+  top:12px;
+  right:12px;
+  width:24px;
+  height:24px;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  border-radius:50%;
+  background:var(--gold-soft);
+  z-index:2;
+}
+/* 風味產區驚嘆號彈窗：嚴格依專案規範懸浮於卡片上方 */
+.desc-tooltip{
+  display:none;
+  position:absolute;
+  left:12px;
+  right:12px;
+  bottom:calc(100% + 10px);
+  background:#231B16;
+  color:#FAF5EE;
+  padding:12px 14px;
+  border-radius:10px;
+  font-size:12.5px;
+  line-height:1.65;
+  white-space:pre-line;
+  z-index:120;
+  box-shadow:0 12px 28px rgba(0,0,0,.28);
+}
+.desc-tooltip::after{
+  content:'';
+  position:absolute;
+  right:18px;
+  top:100%;
+  border:7px solid transparent;
+  border-top-color:#231B16;
+}
+.product-card.tooltip-active .desc-tooltip{display:block}
+.dt-title{color:var(--gold);font-weight:800;font-size:11.5px;margin-bottom:4px;letter-spacing:1px}
+
+.product-info{flex:1;min-width:0}
+.meta-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;align-items:center}
+.badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;display:inline-block}
+.badge-unit{background:#EFE7DC;color:#5A4331}
+.badge-roast{background:var(--gold-soft);color:var(--accent);border:1px solid var(--gold-border)}
+.badge-limit{background:#EDF3F8;color:#35556D}
+.badge-oos{background:var(--red-bg);color:var(--red)}
+.badge-low{background:#FFF3E0;color:#C06000}
+
+.product-name{font-size:15.5px;font-weight:800;line-height:1.45;margin-bottom:7px;color:var(--ink)}
+.product-flavor{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.flavor-tag{font-size:11.5px;color:#6E4B28;background:#F6ECE0;padding:2px 8px;border-radius:6px}
+
+.quota-wrap{max-width:260px}
+.quota-label{font-size:11px;color:var(--ink-light);display:flex;justify-content:space-between;margin-bottom:3px}
+.quota-bar{height:6px;background:#EDE4DA;border-radius:99px;overflow:hidden}
+.quota-fill{height:100%;background:linear-gradient(90deg,var(--accent-mid),var(--gold));border-radius:99px;transition:width .3s}
+.quota-fill.low{background:linear-gradient(90deg,#C8512A,#E88C30)}
+
+.product-right{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:space-between;
+  flex-shrink:0;
+  padding-top:20px;
+}
+.product-price{font-size:19px;font-weight:900;color:var(--accent);white-space:nowrap}
+.product-price small{font-size:11.5px;font-weight:500;color:var(--ink-faint)}
+.qty-stepper{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:9px;overflow:hidden;background:#fff;margin-top:10px}
+.qty-btn{width:34px;height:34px;border:none;background:#FAF6F1;color:var(--ink);font-size:17px;font-weight:700;cursor:pointer}
+.qty-btn:disabled{opacity:.32;cursor:not-allowed}
+.qty-val{min-width:34px;text-align:center;font-size:14.5px;font-weight:800;color:var(--ink-faint)}
+.qty-val.active{color:var(--accent)}
+
+/* ── Forms ── */
+.card-box{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  box-shadow:var(--shadow-sm);
+  margin-bottom:14px;
+}
+.seven-box{background:var(--seven-bg);border:1.5px solid var(--seven-border)}
+.seven-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.seven-logo{width:34px;height:34px;border-radius:8px;background:var(--seven);color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center}
+.store-selected{display:none;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--green);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13.5px;font-weight:700;color:var(--green)}
+.store-selected.show{display:flex}
+
+.form-group{margin-bottom:13px}
+.form-group:last-child{margin-bottom:0}
+.form-group label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:var(--ink)}
+.req{color:var(--red)}
+.form-input{
+  width:100%;
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  padding:11px 13px;
+  font-size:15px;
+  font-family:inherit;
+  background:#fff;
+  color:var(--ink);
+}
+.form-input:focus{outline:none;border-color:var(--accent-mid);box-shadow:0 0 0 3px rgba(184,115,51,.14)}
+.ac-wrap{position:relative}
+.ac-list{
+  display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);
+  background:#fff;border:1.5px solid var(--border);border-radius:10px;
+  max-height:260px;overflow-y:auto;z-index:80;box-shadow:var(--shadow-md);
+}
+.ac-list.open{display:block}
+.ac-count{font-size:11px;color:var(--ink-faint);padding:7px 12px;border-bottom:1px solid var(--border-light)}
+.ac-item{padding:9px 12px;border-bottom:1px solid var(--border-light);cursor:pointer;font-size:13px}
+.ac-item:hover{background:var(--gold-soft)}
+.ac-item-name{font-weight:700}
+.ac-item-area{font-weight:500;color:var(--accent);font-size:11.5px}
+.ac-item-addr{font-size:11.5px;color:var(--ink-light)}
+mark{background:#FDE4B6;color:var(--ink);padding:0 1px;border-radius:2px}
+
+.returning-bar{
+  background:#FFFBF5;border:1.5px solid var(--gold-border);border-radius:12px;
+  padding:12px 14px;margin-bottom:12px;display:none;
+}
+.rb-fill{
+  width:100%;border:none;background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  padding:10px 14px;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.rb-fill.done{background:var(--green)}
+.rb-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-light);margin-top:8px}
+.rb-clear{background:none;border:none;color:var(--ink-faint);text-decoration:underline;cursor:pointer;font-size:11.5px}
+.rb-store{font-size:12px;color:var(--accent);margin-top:3px}
+
+/* Merge pref options */
+.pref-list{display:flex;flex-direction:column;gap:8px}
+.pref-opt{
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  padding:10px 12px;
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  cursor:pointer;
+  background:#FAF8F5;
+}
+.pref-opt.active{border-color:var(--accent-mid);background:var(--gold-soft)}
+.pref-opt input{margin-top:4px;accent-color:var(--accent)}
+.pref-opt b{display:block;font-size:13.5px}
+.pref-opt small{font-size:12px;color:var(--ink-light);line-height:1.5;display:block}
+
+/* Invoice tabs */
+.inv-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.inv-tab{
+  border:1.5px solid var(--border);border-radius:9px;padding:8px 4px;background:#FAF8F5;
+  color:var(--ink-light);font-size:11.5px;font-weight:700;cursor:pointer;text-align:center;
+}
+.inv-tab.active{background:var(--ink);color:#FAF5EE;border-color:var(--ink)}
+.inv-panel{display:none}
+.inv-hint{font-size:12.5px;color:var(--ink-light);background:var(--card-subtle);padding:9px 12px;border-radius:8px}
+
+/* Terms box */
+.terms-text{
+  font-size:13px;color:var(--ink-light);line-height:1.8;white-space:pre-line;
+  background:var(--card-subtle);border:1px solid var(--border-light);border-radius:10px;padding:12px 14px;margin-bottom:12px;
+}
+.agree-row{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;font-weight:700;cursor:pointer}
+.agree-row input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent);flex-shrink:0}
+
+/* Offer info */
+.offer-note{
+  font-size:13px;color:var(--ink-light);line-height:1.75;
+  background:var(--gold-soft);border:1px solid var(--gold-border);border-radius:10px;padding:11px 14px;margin-top:8px;
+}
+
+/* Summary Dock */
+.summary-bar{
+  position:fixed;left:0;right:0;bottom:0;background:#1F1713;color:#FAF5EE;
+  box-shadow:0 -6px 24px rgba(0,0,0,.22);z-index:90;transition:transform .25s ease;
+}
+.summary-bar.hidden{transform:translateY(110%)}
+.ship-progress{height:4px;background:rgba(255,255,255,.14)}
+.ship-progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent-mid),var(--gold));transition:width .25s}
+.ship-progress-fill.done{background:#66BB6A}
+.summary-inner{max-width:680px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.summary-text{font-size:13px;line-height:1.45}
+.summary-text strong{font-size:17px;color:var(--gold)}
+.free-ship{color:#9EE0A1;font-weight:700;font-size:12px}
+.ship-need{color:rgba(250,245,238,.78);font-size:11.5px;display:block}
+.btn-checkout{
+  background:var(--gold);color:#1F1713;border:none;border-radius:99px;
+  padding:11px 22px;font-size:14.5px;font-weight:900;cursor:pointer;white-space:nowrap;
+}
+.btn-checkout:hover{background:#E8B669}
+
+/* Modals */
+.modal-overlay{
+  display:none;position:fixed;inset:0;background:rgba(20,14,10,.62);z-index:200;
+  align-items:flex-end;justify-content:center;padding:12px;
+}
+.modal-overlay.show{display:flex}
+.modal-sheet{
+  background:#fff;border-radius:18px 18px 14px 14px;width:100%;max-width:560px;
+  max-height:88vh;overflow-y:auto;padding:22px 20px;box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+.modal-title{font-size:18px;font-weight:900;margin-bottom:14px;color:var(--ink)}
+.order-line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);font-size:13.5px}
+.calc-box{background:var(--card-subtle);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13px}
+.calc-row{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.calc-row.hit{color:var(--green);font-weight:700}
+.order-total{display:flex;justify-content:space-between;font-size:18px;font-weight:900;padding:10px 0;color:var(--accent)}
+.vip-hint{background:var(--gold-soft);border:1px solid var(--gold-border);border-radius:9px;padding:9px 11px;font-size:12px;color:#6A4519;line-height:1.6;margin:8px 0}
+.order-recipient{background:#FAF8F5;border-radius:9px;padding:11px 12px;font-size:12.5px;line-height:1.75;color:var(--ink-light);margin:10px 0 14px}
+.btn-submit{width:100%;border:none;border-radius:11px;padding:13px;background:var(--accent);color:#fff;font-size:15.5px;font-weight:800;cursor:pointer;margin-bottom:8px}
+.btn-submit:disabled{background:#B5A99F;cursor:not-allowed}
+.btn-close-modal{width:100%;border:1.5px solid var(--border);border-radius:11px;padding:10px;background:#fff;color:var(--ink-light);font-size:13.5px;font-weight:700;cursor:pointer}
+
+.footer{text-align:center;font-size:11.5px;color:var(--ink-faint);margin-top:34px;line-height:1.85}
+.footer a{color:var(--accent);text-decoration:none}
+
+@media(max-width:600px){
+  .hero-meta{grid-template-columns:1fr 1fr}
+  .hero-meta .hm-item:last-child{grid-column:span 2}
+  .flow-steps{grid-template-columns:1fr}
+  .inv-tabs{grid-template-columns:repeat(3,1fr)}
+  .product-card{flex-direction:column;gap:10px}
+  .product-right{flex-direction:row;align-items:center;padding-top:0;width:100%;border-top:1px dashed var(--border-light);padding-top:10px}
+  .qty-stepper{margin-top:0}
+  .modal-overlay{padding:0}
+  .modal-sheet{border-radius:18px 18px 0 0}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="brand-mini" href="index.html"><strong>KAFE'</strong><span>卡啡</span></a>
+    <div class="topnav-links">
+      <a href="index.html">當期一般豆單</a>
+      <a href="pour-over-lab.html">手沖實驗室</a>
+      <a href="how-to-choose.html">選豆指南</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-badge">💎 KAFE' 2.0 ｜ 珍稀批次預約室</div>
+  <h1 id="hero-title">高價豆 <span>限量預購</span></h1>
+  <div class="hero-sub" id="hero-sub">正在讀取當期預購檔期資訊，請稍候…</div>
+  <div class="status-chip loading" id="status-chip"><span class="status-dot"></span><span id="status-text">連線讀取中…</span></div>
+  <div class="hero-meta" id="hero-meta">
+    <div class="hm-item"><div class="hm-k">檔期代碼</div><div class="hm-v" id="meta-campaign">—</div></div>
+    <div class="hm-item"><div class="hm-k">收單截止</div><div class="hm-v" id="meta-end">—</div></div>
+    <div class="hm-item"><div class="hm-k">預計烘豆出貨</div><div class="hm-v" id="meta-ship">—</div></div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="preview-bar" id="preview-bar">
+    <span>🧪 本機預覽模式（僅供介面檢視，不會送出真實訂單）</span>
+    <span id="preview-links"></span>
+  </div>
+
+  <div class="announce-bar" id="announce-bar"></div>
+
+  <div class="state-card" id="state-card">
+    <div class="state-icon" id="state-icon">☕</div>
+    <div class="state-title" id="state-title">目前未開放預購</div>
+    <div class="state-desc" id="state-desc">這一檔尚未開始或已結束收單。想先補常態豆的話，可以回到當期一般豆單逛逛。</div>
+    <a class="btn-back-home" href="index.html">← 回當期一般豆單</a>
+  </div>
+
+  <div class="flow-box">
+    <div class="flow-title">預購與併單怎麼跑？三步看懂</div>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <span class="flow-num">1</span>
+        <b>限量登記保留配額</b>
+        <span>填寫社群暱稱與 7-11 門市，送出即保留您的數量。</span>
+      </div>
+      <div class="flow-step">
+        <span class="flow-num">2</span>
+        <b>開烘前寄通知信</b>
+        <span>準備出貨前勞闆會寄信提醒，這時可以回官網補一般豆。</span>
+      </div>
+      <div class="flow-step">
+        <span class="flow-num">3</span>
+        <b>合併或純高價豆出貨</b>
+        <span>有補一般豆就備註「預購併單」合箱省運費；不補就直接純高價豆出貨。</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="order-area">
+    <div class="section-header">
+      <div class="section-title">💎 本檔預購豆款</div>
+      <span class="section-hint" id="prod-hint">限量配額・即時更新</span>
+    </div>
+    <div id="product-list"></div>
+    <div class="offer-note" id="offer-note"></div>
+
+    <!-- 併單偏好 -->
+    <div class="section-header">
+      <div class="section-title">🔗 併單偏好</div>
+      <span class="section-hint">出貨前都還能調整</span>
+    </div>
+    <div class="card-box">
+      <div class="pref-list" id="pref-list">
+        <label class="pref-opt active">
+          <input type="radio" name="mergePref" value="merge_regular" checked>
+          <div>
+            <b>準備出貨時，我想補一般豆合併出貨（推薦）</b>
+            <small>等勞闆寄「準備出貨通知信」時，再回官網加購一般豆並備註「預購併單」，運費只收一次。</small>
+          </div>
+        </label>
+        <label class="pref-opt">
+          <input type="radio" name="mergePref" value="merge_preorder">
+          <div>
+            <b>本檔若有其他預購單，請幫我合併</b>
+            <small>同手機與同門市會自動配對，合併成同一包裹寄出。</small>
+          </div>
+        </label>
+        <label class="pref-opt">
+          <input type="radio" name="mergePref" value="no_merge">
+          <div>
+            <b>不併單，純高價豆直接出貨</b>
+            <small>不補一般豆的話，就直接依原預購內容與取貨門市獨立寄出。</small>
+          </div>
+        </label>
+      </div>
+      <div id="merge-note-text" style="font-size:12px;color:var(--ink-light);margin-top:10px;line-height:1.6"></div>
+    </div>
+
+    <!-- 7-11 取貨門市 -->
+    <div class="section-header">
+      <div class="section-title">🏪 7-ELEVEN 取貨門市</div>
+    </div>
+    <div class="card-box seven-box">
+      <div class="seven-head">
+        <div class="seven-logo">7</div>
+        <div>
+          <div style="font-size:15px;font-weight:800">7-ELEVEN 取貨付款</div>
+          <div style="font-size:12px;color:var(--ink-light)" id="store-count-label">全台門市即時搜尋</div>
+        </div>
+      </div>
+      <div class="store-selected" id="store-selected-card">
+        <span style="font-size:18px">✓</span>
+        <div>
+          <div id="selected-store-name"></div>
+          <div style="font-size:11.5px;font-weight:400;color:var(--ink-light)" id="selected-store-addr"></div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>搜尋 7-11 門市 <span class="req">*</span></label>
+        <div class="ac-wrap">
+          <input class="form-input" type="text" id="inp-store-search" placeholder="輸入店名或地址（例：欣漢門市 或 信義區）" autocomplete="off" oninput="onSearch()" onfocus="onSearch()">
+          <div class="ac-list" id="ac-list"></div>
+        </div>
+      </div>
+      <input type="hidden" id="inp-store">
+      <input type="hidden" id="inp-store-code">
+      <input type="hidden" id="inp-store-addr">
+    </div>
+
+    <!-- 收件人資訊 -->
+    <div class="section-header">
+      <div class="section-title">📬 收件人資訊</div>
+    </div>
+    <div class="returning-bar" id="returning-bar">
+      <button type="button" class="rb-fill" id="rb-fill" onclick="onFillProfile()">
+        <span id="rb-fill-text">⚡ 一鍵帶入上次訂購資料</span>
+      </button>
+      <div class="rb-meta">
+        <span id="rb-last"></span>
+        <button type="button" class="rb-clear" onclick="onClearProfile()">不是我？清除</button>
+      </div>
+      <div class="rb-store" id="rb-store"></div>
+    </div>
+
+    <div class="card-box">
+      <div class="form-group">
+        <label>收件者真實姓名 <span class="req">*</span> <small style="color:var(--ink-faint)">(超商領貨須核對證件)</small></label>
+        <input class="form-input" type="text" id="inp-name" placeholder="王小明" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label>社群暱稱（FB / LINE / IG） <span class="req">*</span> <small style="color:var(--ink-faint)">(方便勞闆私訊對帳與確認併單)</small></label>
+        <input class="form-input" type="text" id="inp-social" placeholder="例：FB 王小明 / LINE ming123">
+      </div>
+      <div class="form-group">
+        <label>手機號碼 <span class="req">*</span> <small style="color:var(--ink-faint)">(接收取貨簡訊與併單核對)</small></label>
+        <input class="form-input" type="tel" id="inp-phone" placeholder="0912345678" maxlength="10" inputmode="numeric" autocomplete="tel">
+      </div>
+      <div class="form-group">
+        <label>Email <span class="req">*</span> <small style="color:var(--ink-faint)">(接收準備出貨通知信與電子發票)</small></label>
+        <input class="form-input" type="email" id="inp-email" placeholder="example@gmail.com" inputmode="email" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label>備註</label>
+        <input class="form-input" type="text" id="inp-note" placeholder="例：希望與先前訂單併單、烘焙或收件需求">
+      </div>
+    </div>
+
+    <!-- 電子發票 -->
+    <div class="section-header">
+      <div class="section-title">🧾 電子發票</div>
+    </div>
+    <div class="card-box">
+      <div class="inv-tabs" id="inv-tabs">
+        <button type="button" class="inv-tab active" data-inv="cloud">雲端發票</button>
+        <button type="button" class="inv-tab" data-inv="carrier">手機載具</button>
+        <button type="button" class="inv-tab" data-inv="certificate">自然人</button>
+        <button type="button" class="inv-tab" data-inv="donate">愛心捐贈</button>
+        <button type="button" class="inv-tab" data-inv="company">公司統編</button>
+      </div>
+      <div class="inv-panel" id="inv-panel-cloud" style="display:block"><div class="inv-hint">出貨時開立雲端發票並寄送至您的 Email 信箱。</div></div>
+      <div class="inv-panel" id="inv-panel-carrier"><div class="form-group"><label>手機條碼載具 <span class="req">*</span></label><input class="form-input" id="inp-carrier-num" placeholder="/ABC+123" maxlength="8"></div></div>
+      <div class="inv-panel" id="inv-panel-certificate"><div class="form-group"><label>自然人憑證 <span class="req">*</span></label><input class="form-input" id="inp-cert-num" placeholder="AB12345678901234" maxlength="16"></div></div>
+      <div class="inv-panel" id="inv-panel-donate"><div class="form-group"><label>愛心碼 <span class="req">*</span></label><input class="form-input" id="inp-love-code" placeholder="例：25885" maxlength="7" inputmode="numeric"></div></div>
+      <div class="inv-panel" id="inv-panel-company">
+        <div class="form-group"><label>公司統一編號 <span class="req">*</span></label><input class="form-input" id="inp-company-id" placeholder="8 碼數字" maxlength="8" inputmode="numeric"></div>
+        <div class="form-group"><label>公司抬頭 <span class="req">*</span></label><input class="form-input" id="inp-company-title" placeholder="例：卡啡商行"></div>
+      </div>
+    </div>
+
+    <!-- 預購須知 -->
+    <div class="section-header">
+      <div class="section-title">📋 預購須知</div>
+    </div>
+    <div class="card-box">
+      <div class="terms-text" id="terms-text"></div>
+      <label class="agree-row">
+        <input type="checkbox" id="chk-agree">
+        <span>我已閱讀並同意上述預購流程與須知（含貨到付款、開烘前通知與併單說明）</span>
+      </label>
+    </div>
+  </section>
+
+  <footer class="footer">
+    KAFE' 卡啡 — 自家烘焙工作室 ｜ 高價豆限量預購室<br>
+    <a href="index.html">當期一般豆單</a> ｜ <a href="pour-over-lab.html">手沖實驗室</a> ｜ <a href="how-to-choose.html">選豆指南</a> ｜ <a href="faq.html">常見問題</a> ｜ <a href="contact.html">聯絡勞闆</a><br>
+    卡啡商行 ｜ 統一編號 91133731
+  </footer>
+</main>
+
+<!-- 懸浮底部列 -->
+<div class="summary-bar hidden" id="summary-bar">
+  <div class="ship-progress"><div class="ship-progress-fill" id="ship-progress-fill"></div></div>
+  <div class="summary-inner">
+    <div class="summary-text">
+      <span id="sum-packs">0</span> 件｜<strong id="sum-total">$0</strong><br>
+      <span id="sum-ship"></span>
+    </div>
+    <button class="btn-checkout" id="btn-open-confirm" onclick="handleCheckout()">確認預購明細</button>
+  </div>
+</div>
+
+<!-- 確認彈窗 -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this&&!submitting)this.classList.remove('show')">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-title">💎 確認預購明細</div>
+    <div id="modal-body"></div>
+    <button class="btn-submit" id="btn-submit" onclick="submitPreorder()">✓ 送出預購登記</button>
+    <button class="btn-close-modal" onclick="document.getElementById('modal').classList.remove('show')">返回修改</button>
+  </div>
+</div>
+
+<!-- 成功彈窗 -->
+<div class="modal-overlay" id="modal-success">
+  <div class="modal-sheet" style="text-align:center;padding:34px 22px">
+    <div style="font-size:56px;margin-bottom:10px" id="succ-icon">🎉</div>
+    <div style="font-size:21px;font-weight:900;margin-bottom:8px" id="succ-title">預購登記成功！</div>
+    <div style="font-size:14px;color:var(--ink-light);line-height:1.8;margin-bottom:20px" id="succ-body"></div>
+    <button class="btn-submit" style="background:var(--green)" onclick="location.reload()">✓ 完成</button>
+    <a href="index.html" class="btn-close-modal" style="display:block;text-decoration:none;text-align:center">順便逛當期一般豆單</a>
+  </div>
+</div>
+
+<script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbyWcAS56c83kq76RqX1llRjnqNyAhZeNqDpwUhVt4sC1LrVcUlJWKhYTDAxBoqHpHXi/exec";
+const STORE_CACHE_KEY = 'kafei_stores_v1';
+const PROFILE_KEY = 'kafei_customer_profile_v2';
+const RULE_STANDARD  = '適用全站滿額與VIP擇優';
+const RULE_NONE      = '不適用折扣與免運';
+const RULE_CUSTOM_FS = '獨立免運門檻';
+
+let STORES = [];
+let CAMPAIGN = null;
+let PRODUCTS = [];
+let Q = {};
+let invType = 'cloud';
+let poVersion = 0;
+let pendingOrder = null;
+let submitting = false;
+let isPreviewMode = false;
+
+// 僅在本機檔案/localhost 或帶 preview 參數預覽時啟用假資料（避免正式站誤觸）
+const URL_PARAMS = new URLSearchParams(location.search);
+const PREVIEW_STATE = URL_PARAMS.get('preview');
+const ALLOW_PREVIEW = !!(PREVIEW_STATE && (
+  location.protocol === 'file:' ||
+  location.hostname === 'localhost' ||
+  location.hostname === '127.0.0.1' ||
+  location.pathname.indexOf('/staging/') >= 0
+));
+
+function esc(s){
+  return String(s==null?'':s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function makePreviewPayload(st){
+  const open = st === 'open';
+  const soldOut = st === 'sold_out';
+  return {
+    status: 'ok',
+    version: 1,
+    campaign: {
+      id: 'PRE-202612-DEMO',
+      title: '2026 歲末珍稀藝伎限量預購',
+      subtitle: '微量生豆採預約烘焙，折扣與運費比照一般豆款；準備出貨前勞闆會寄通知信，屆時可補下一般豆合併出貨省運費。',
+      banner: st === 'open' ? '本檔採預約登記保留配額，預計 2027/01/12 陸續烘豆寄出。' : '',
+      switchState: st === 'paused' ? '暫停收單' : (st === 'closed' ? '已結束' : '開啟預購'),
+      effectiveStatus: st,
+      open: open,
+      startTime: st === 'upcoming' ? '2027/01/03 22:00' : '',
+      endTime: '2027/01/08 22:00',
+      estShipDate: '2027/01/12 起陸續出貨',
+      mergeCutoff: '2027/01/10 22:00 前',
+      promoRule: RULE_STANDARD,
+      customFreeShipMin: 1500,
+      shippingFee: 38,
+      freeShipMinAmt: 800,
+      beanDiscountAmt: 1400,
+      beanDiscountRate: 0.90,
+      mergeNote: '準備出貨前勞闆會寄送通知信，想一起買一般豆可趁截止前回官網補單並備註「預購併單」（保留各單小計、運費只收一次，滿 $800 免運）；不補一般豆也沒關係，直接純高價豆獨立出貨。',
+      terms: '1. 本頁採限量預約制，送單後即為您保留配額。\n2. 優惠與運費比照一般豆單（咖啡豆滿 $800 免運、滿 $1,400 享 9 折＋免運，VIP 老客自動擇優）。\n3. 採 7-ELEVEN 賣貨便貨到付款；開烘前勞闆會寄出「準備出貨通知」，屆時可補下一般豆款合併寄出。\n4. 預購商品送出前請確認社群暱稱與取貨門市正確，方便勞闆對帳聯繫。'
+    },
+    products: [
+      {
+        id:'GEISHA_380', campaignId:'PRE-202612-DEMO',
+        name:'[淺焙] 巴拿馬 波奎特 翡翠莊園 藍標藝伎 水洗',
+        price:650, unit:'100g', roast:'淺焙・極微量',
+        flavors:['茉莉白花','白桃','檸檬皮','蜂蜜尾韻'],
+        description:'產區：巴拿馬 波奎特\n品種：Geisha 藝伎\n處理法：水洗\n規格：100g 夾鏈立袋\n特色：細緻白花與檸檬佛手柑酸質，冷卻後白桃甜感非常乾淨。',
+        quota:20, sold: soldOut ? 20 : 14, remaining: soldOut ? 0 : 6, limitPerOrder:2
+      },
+      {
+        id:'PINK_420', campaignId:'PRE-202612-DEMO',
+        name:'[淺焙] 哥倫比亞 天堂莊園 粉紅波旁 雙重厭氧',
+        price:820, unit:'100g', roast:'淺焙・微批次',
+        flavors:['草莓優格','蜜桃','薔薇花香','圓潤甜感'],
+        description:'產區：哥倫比亞 考卡\n莊園：天堂莊園\n處理法：雙重厭氧\n規格：100g\n特色：層次飽滿、甜度突出，適合慢烘淺焙手沖細品。',
+        quota:12, sold: soldOut ? 12 : 9, remaining: soldOut ? 0 : 3, limitPerOrder:2
+      },
+      {
+        id:'SL28_500', campaignId:'PRE-202612-DEMO',
+        name:'[淺中焙] 肯亞 涅里 珍珠圓豆 競標微批次',
+        price:1080, unit:'半磅', roast:'淺中焙・老饕限定',
+        flavors:['黑醋栗','洛神花','紅柚汁','焦糖尾韻'],
+        description:'產區：肯亞 涅里\n品種：SL28 / SL34 PB\n處理法：水洗\n規格：半磅 (227g)\n特色：酸甜張力十足、果汁感厚實。',
+        quota:8, sold:8, remaining:0, limitPerOrder:1
+      }
+    ]
+  };
+}
+
+// ── 門市搜尋 ──
+function setStores(data){
+  STORES = data;
+  const lbl = document.getElementById('store-count-label');
+  if(lbl) lbl.textContent = `全台 ${STORES.length.toLocaleString()} 間門市，輸入店名即搜`;
+}
+function loadStores(){
+  try{
+    const c = JSON.parse(localStorage.getItem(STORE_CACHE_KEY)||'null');
+    if(c && Array.isArray(c.data) && c.data.length) setStores(c.data);
+  }catch(e){}
+  if(isPreviewMode) return;
+  fetch(GAS_URL+'?action=stores',{cache:'no-store'}).then(r=>r.json()).then(data=>{
+    if(Array.isArray(data)&&data.length){
+      setStores(data);
+      try{localStorage.setItem(STORE_CACHE_KEY,JSON.stringify({ts:Date.now(),data:data}));}catch(e){}
+    }
+  }).catch(()=>{});
+}
+function onSearch(){
+  const q = document.getElementById('inp-store-search').value.trim().toLowerCase();
+  const list = document.getElementById('ac-list');
+  if(!q){list.classList.remove('open');return;}
+  if(!STORES.length){
+    list.innerHTML = '<div class="ac-item" style="text-align:center;color:var(--ink-faint)">門市清單載入中，請稍候…</div>';
+    list.classList.add('open');return;
+  }
+  const m = STORES.filter(s => s[0].toLowerCase().includes(q)||s[1].toLowerCase().includes(q)||s[2].toLowerCase().includes(q)||s[3].toLowerCase().includes(q)).slice(0,25);
+  if(!m.length){
+    list.innerHTML = '<div class="ac-item" style="text-align:center;color:var(--ink-faint)">查無相符門市</div>';
+    list.classList.add('open');return;
+  }
+  const reg = new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');
+  list.innerHTML = `<div class="ac-count">找到 ${m.length} 間門市</div>` + m.map(s=>{
+    const nm = esc(s[0]).replace(reg,'<mark>$1</mark>');
+    const ad = esc(s[1]).replace(reg,'<mark>$1</mark>');
+    return `<div class="ac-item" onclick="pickStore('${esc(s[0])}','${esc(s[3])}','${esc(s[1])}')">
+      <div class="ac-item-name">${nm} <span class="ac-item-area">[${esc(s[2])}]</span></div>
+      <div class="ac-item-addr">${ad}</div></div>`;
+  }).join('');
+  list.classList.add('open');
+}
+function pickStore(name,code,addr){
+  document.getElementById('inp-store').value = name;
+  document.getElementById('inp-store-code').value = code;
+  document.getElementById('inp-store-addr').value = addr;
+  document.getElementById('inp-store-search').value = name;
+  document.getElementById('selected-store-name').textContent = `7-ELEVEN ${name} 門市 (${code})`;
+  document.getElementById('selected-store-addr').textContent = addr;
+  document.getElementById('store-selected-card').classList.add('show');
+  document.getElementById('ac-list').classList.remove('open');
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.ac-wrap')) document.getElementById('ac-list').classList.remove('open');
+  if(!e.target.closest('.desc-tooltip')&&!e.target.closest('.desc-icon')){
+    document.querySelectorAll('.tooltip-active').forEach(c=>c.classList.remove('tooltip-active'));
+  }
+});
+
+// ── 老客記憶（共用 kafei_customer_profile_v2，額外保存 socialNick）──
+function readProfile(){
+  try{
+    const raw = localStorage.getItem(PROFILE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){return null;}
+}
+function saveProfile(od){
+  try{
+    const old = readProfile() || {};
+    const prof = Object.assign({}, old, {
+      name: od.name, phone: od.phone, email: od.email, socialNick: od.socialNick,
+      store: { name: od.store, code: od.storeCode, addr: od.storeAddr },
+      inv: {
+        type: od.invoiceType, carrierNum: od.carrierNum, certNum: od.certNum,
+        loveCode: od.loveCode, companyId: od.companyId, companyTitle: od.companyTitle
+      }
+    });
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(prof));
+  }catch(e){}
+}
+function renderReturningBar(){
+  const p = readProfile();
+  if(!p || !p.name || !p.phone) return;
+  document.getElementById('returning-bar').style.display = 'block';
+  document.getElementById('rb-last').textContent = `上次：${p.name}・${p.phone.slice(0,4)}***${p.phone.slice(7)}`;
+  if(p.store && p.store.name){
+    document.getElementById('rb-store').textContent = `取貨門市：7-ELEVEN ${p.store.name}`;
+  }
+}
+function onFillProfile(){
+  const p = readProfile(); if(!p) return;
+  if(p.name) document.getElementById('inp-name').value = p.name;
+  if(p.phone) document.getElementById('inp-phone').value = p.phone;
+  if(p.email) document.getElementById('inp-email').value = p.email;
+  if(p.socialNick) document.getElementById('inp-social').value = p.socialNick;
+  if(p.store && p.store.name) pickStore(p.store.name, p.store.code, p.store.addr);
+  if(p.inv && p.inv.type){
+    const tab = document.querySelector(`.inv-tab[data-inv="${p.inv.type}"]`);
+    if(tab) tab.click();
+    if(p.inv.carrierNum) document.getElementById('inp-carrier-num').value = p.inv.carrierNum;
+    if(p.inv.certNum) document.getElementById('inp-cert-num').value = p.inv.certNum;
+    if(p.inv.loveCode) document.getElementById('inp-love-code').value = p.inv.loveCode;
+    if(p.inv.companyId) document.getElementById('inp-company-id').value = p.inv.companyId;
+    if(p.inv.companyTitle) document.getElementById('inp-company-title').value = p.inv.companyTitle;
+  }
+  const btn = document.getElementById('rb-fill');
+  btn.classList.add('done');
+  document.getElementById('rb-fill-text').textContent = '✓ 資料已帶入';
+}
+function onClearProfile(){
+  try{localStorage.removeItem(PROFILE_KEY);}catch(e){}
+  document.getElementById('returning-bar').style.display = 'none';
+}
+
+// ── UI 事件 ──
+document.querySelectorAll('.inv-tab').forEach(tab=>{
+  tab.addEventListener('click',function(){
+    document.querySelectorAll('.inv-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.inv-panel').forEach(p=>p.style.display='none');
+    this.classList.add('active');
+    invType = this.dataset.inv;
+    document.getElementById('inv-panel-'+invType).style.display = 'block';
+  });
+});
+document.querySelectorAll('input[name="mergePref"]').forEach(radio=>{
+  radio.addEventListener('change',function(){
+    document.querySelectorAll('.pref-opt').forEach(l=>l.classList.remove('active'));
+    this.closest('.pref-opt').classList.add('active');
+  });
+});
+
+function toggleTip(e){
+  e.stopPropagation();
+  const card = e.target.closest('.product-card');
+  const was = card.classList.contains('tooltip-active');
+  document.querySelectorAll('.tooltip-active').forEach(c=>c.classList.remove('tooltip-active'));
+  if(!was) card.classList.add('tooltip-active');
+}
+
+// ── 計價（與 gas_50 calcPreorderTotals_ 逐字一致）──
+function calcTotals(){
+  const c = CAMPAIGN || {};
+  const shipFee = Number(c.shippingFee) || 38;
+  const fsMin   = Number(c.freeShipMinAmt) || 800;
+  const discAmt = Number(c.beanDiscountAmt) || 1400;
+  const discRate= Number(c.beanDiscountRate) || 0.90;
+  const customFs= Number(c.customFreeShipMin) || 1500;
+  const rule    = c.promoRule || RULE_STANDARD;
+
+  let packs = 0, rawSum = 0;
+  PRODUCTS.forEach(p=>{
+    const q = Q[p.id] || 0;
+    if(!q) return;
+    packs += q;
+    rawSum += p.price * q;
+  });
+
+  if(rule === RULE_NONE){
+    const ship = rawSum > 0 ? shipFee : 0;
+    return { packs, rawSum, subtotal: rawSum, disc: 0, fr: false, ship, total: rawSum + ship, rule, shipFee, fsMin, discAmt };
+  }
+  if(rule === RULE_CUSTOM_FS){
+    const fr = rawSum >= customFs;
+    const ship = (rawSum > 0 && !fr) ? shipFee : 0;
+    return { packs, rawSum, subtotal: rawSum, disc: 0, fr, ship, total: rawSum + ship, rule, shipFee, fsMin: customFs, discAmt: customFs };
+  }
+  // 預設：適用全站滿額與 VIP 擇優
+  const fr = rawSum >= fsMin;
+  const after = Math.floor(rawSum * (rawSum >= discAmt ? discRate : 1.00));
+  const disc = rawSum - after;
+  const ship = (rawSum > 0 && !fr) ? shipFee : 0;
+  return { packs, rawSum, subtotal: after, disc, fr, ship, total: after + ship, rule, shipFee, fsMin, discAmt };
+}
+
+function updateBar(){
+  const open = !!(CAMPAIGN && CAMPAIGN.open);
+  const t = calcTotals();
+  document.getElementById('sum-packs').textContent = t.packs;
+  document.getElementById('sum-total').textContent = '$' + t.total.toLocaleString();
+  const s = document.getElementById('sum-ship');
+  const fill = document.getElementById('ship-progress-fill');
+  if(!t.packs || !open){
+    document.getElementById('summary-bar').classList.add('hidden');
+    return;
+  }
+  document.getElementById('summary-bar').classList.remove('hidden');
+  if(t.rule === RULE_NONE){
+    fill.style.width = '100%';
+    fill.classList.remove('done');
+    s.innerHTML = `<span class="ship-need">商品 $${t.subtotal.toLocaleString()}＋運費 $${t.ship}（出貨前可補一般豆併單）</span>`;
+  } else if(t.rule === RULE_CUSTOM_FS){
+    const pct = Math.min(100, Math.round(t.rawSum / t.fsMin * 100));
+    fill.style.width = pct + '%';
+    fill.classList.toggle('done', t.fr);
+    s.innerHTML = t.fr
+      ? `<span class="free-ship">✓ 已達免運門檻 $${t.fsMin.toLocaleString()}</span>`
+      : `<span class="ship-need">再 $${(t.fsMin-t.rawSum).toLocaleString()} 免運（運費 $${t.shipFee}）</span>`;
+  } else {
+    const pct = Math.min(100, Math.round(t.rawSum / t.discAmt * 100));
+    fill.style.width = pct + '%';
+    fill.classList.toggle('done', t.rawSum >= t.discAmt);
+    if(t.disc > 0){
+      s.innerHTML = `<span class="free-ship">✓ 滿 $${t.discAmt.toLocaleString()} 已享 9 折＋免運（省 $${t.disc.toLocaleString()}）</span>`;
+    } else if(t.fr){
+      s.innerHTML = `<span class="free-ship">✓ 已享免運</span><span class="ship-need">再 $${(t.discAmt-t.rawSum).toLocaleString()} 享 9 折（也可出貨前補一般豆併單）</span>`;
+    } else {
+      s.innerHTML = `<span class="ship-need">小計 $${t.subtotal.toLocaleString()}＋運費 $${t.ship}｜再 $${(t.fsMin-t.rawSum).toLocaleString()} 免運</span>`;
+    }
+  }
+}
+
+function renderProducts(){
+  const box = document.getElementById('product-list');
+  const open = !!(CAMPAIGN && CAMPAIGN.open);
+  if(!PRODUCTS.length){
+    box.innerHTML = '<div style="text-align:center;padding:30px;color:var(--ink-faint)">本檔尚無上架豆款</div>';
+    updateBar();
+    return;
+  }
+  box.innerHTML = PRODUCTS.map(p=>{
+    const rem = Math.max(0, Number(p.remaining) || 0);
+    const quota = Math.max(0, Number(p.quota) || 0);
+    const pct = quota > 0 ? Math.max(0, Math.min(100, Math.round(rem / quota * 100))) : 0;
+    const lim = Number(p.limitPerOrder) || 0;
+    const maxBuy = lim > 0 ? Math.min(rem, lim) : rem;
+    const curQ = Math.min(Q[p.id] || 0, maxBuy);
+    Q[p.id] = curQ;
+    const isOos = rem <= 0;
+    const flavors = Array.isArray(p.flavors) ? p.flavors : [];
+    const stockBadge = isOos
+      ? '<span class="badge badge-oos">已額滿</span>'
+      : (rem <= 5 ? `<span class="badge badge-low">最後 ${rem} 件</span>` : '');
+    return `<div class="product-card ${curQ>0?'has-qty':''} ${isOos?'oos':''} ${p.description?'has-desc':''}">
+      ${p.description ? `<div class="desc-icon" onclick="toggleTip(event)" aria-label="產區與風味說明">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#9E5F26" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </div>
+      <div class="desc-tooltip"><div class="dt-title">▎產區與批次說明 ▎</div>${esc(p.description)}</div>` : ''}
+      <div class="product-info">
+        <div class="meta-row">
+          <span class="badge badge-unit">${esc(p.unit)}</span>
+          ${p.roast ? `<span class="badge badge-roast">${esc(p.roast)}</span>` : ''}
+          ${lim>0 ? `<span class="badge badge-limit">單筆限購 ${lim}</span>` : ''}
+          ${stockBadge}
+        </div>
+        <div class="product-name">${esc(p.name)}</div>
+        ${flavors.length ? `<div class="product-flavor">${flavors.map(f=>`<span class="flavor-tag">${esc(f)}</span>`).join('')}</div>` : ''}
+        <div class="quota-wrap">
+          <div class="quota-label"><span>${isOos ? '配額已滿' : `剩餘 ${rem} 件`}</span><span>限量 ${quota} 件</span></div>
+          <div class="quota-bar"><div class="quota-fill ${rem<=5?'low':''}" style="width:${pct}%"></div></div>
+        </div>
+      </div>
+      <div class="product-right">
+        <div class="product-price">$${Number(p.price).toLocaleString()}<small>/${esc(p.unit)}</small></div>
+        <div class="qty-stepper">
+          <button type="button" class="qty-btn" onclick="chg('${esc(p.id)}',-1)" ${!open||curQ<=0?'disabled':''}>−</button>
+          <div class="qty-val ${curQ>0?'active':''}">${curQ}</div>
+          <button type="button" class="qty-btn" onclick="chg('${esc(p.id)}',1)" ${!open||isOos||curQ>=maxBuy?'disabled':''}>+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  updateBar();
+}
+
+function chg(id, delta){
+  const p = PRODUCTS.find(x=>x.id===id); if(!p) return;
+  const lim = Number(p.limitPerOrder) || 0;
+  const maxBuy = lim > 0 ? Math.min(p.remaining, lim) : p.remaining;
+  Q[id] = Math.max(0, Math.min(maxBuy, (Q[id]||0) + delta));
+  renderProducts();
+}
+
+function applyPayload(data){
+  if(!data || !data.campaign){
+    showState('closed','目前尚無預購檔期','勞闆正在準備下一批珍稀生豆，可以先回當期一般豆單看看。');
+    return;
+  }
+  poVersion = Number(data.version) || poVersion;
+  CAMPAIGN = data.campaign;
+  PRODUCTS = Array.isArray(data.products) ? data.products : [];
+  PRODUCTS.forEach(p=>{ if(Q[p.id]===undefined) Q[p.id]=0; });
+
+  document.getElementById('hero-title').innerHTML = esc(CAMPAIGN.title || '高價豆限量預購').replace(/(預購|限量預購)$/, '<span>$1</span>');
+  document.getElementById('hero-sub').textContent = CAMPAIGN.subtitle || '';
+  document.getElementById('meta-campaign').textContent = CAMPAIGN.id || '—';
+  document.getElementById('meta-end').textContent = CAMPAIGN.endTime || '額滿／手動截單';
+  document.getElementById('meta-ship').textContent = CAMPAIGN.estShipDate || '確認開烘後通知';
+
+  const ann = document.getElementById('announce-bar');
+  if(CAMPAIGN.banner){ ann.textContent = '📢 ' + CAMPAIGN.banner; ann.classList.add('show'); }
+  else ann.classList.remove('show');
+
+  const chip = document.getElementById('status-chip');
+  const stText = document.getElementById('status-text');
+  const eff = CAMPAIGN.effectiveStatus || 'closed';
+  chip.className = 'status-chip ' + eff;
+  const chipLabels = {
+    open: `開放預購中・${PRODUCTS.filter(p=>p.remaining>0).length} 款可訂`,
+    upcoming: `即將開放（${CAMPAIGN.startTime || '敬請期待'}）`,
+    paused: '暫停收單中',
+    sold_out: '本檔已全數額滿',
+    closed: '本檔已截單／未開放'
+  };
+  stText.textContent = chipLabels[eff] || '未開放';
+
+  // 優惠說明
+  const offerEl = document.getElementById('offer-note');
+  if(CAMPAIGN.promoRule === RULE_NONE){
+    offerEl.innerHTML = '💡 <b>本檔優惠規則：</b>本批高價豆不參與折扣與免運（運費 $' + (CAMPAIGN.shippingFee||38) + '）；出貨前若與達免運門檻之一般豆訂單合併，運費只收一次。';
+  } else if(CAMPAIGN.promoRule === RULE_CUSTOM_FS){
+    offerEl.innerHTML = '💡 <b>本檔優惠規則：</b>本批預購滿 <b>$' + Number(CAMPAIGN.customFreeShipMin||1500).toLocaleString() + '</b> 免運費（不打折）。';
+  } else {
+    offerEl.innerHTML = '💡 <b>折扣與運費比照一般豆款：</b>咖啡豆滿 <b>$' + Number(CAMPAIGN.freeShipMinAmt||800).toLocaleString() +
+      '</b> 免運、滿 <b>$' + Number(CAMPAIGN.beanDiscountAmt||1400).toLocaleString() +
+      '</b> 享 <b>9 折＋免運</b>；老客 VIP（TOP10% 9折／TOP20% 92折）後端自動擇優！<br>準備出貨前勞闆會寄通知信：有補下一般豆並備註「預購併單」就合併出貨（運費只收一次）；不補一般豆就直接純高價豆獨立出貨。';
+  }
+
+  document.getElementById('merge-note-text').textContent = CAMPAIGN.mergeNote || '';
+  document.getElementById('terms-text').textContent = CAMPAIGN.terms || '';
+
+  const orderArea = document.getElementById('order-area');
+  const stateCard = document.getElementById('state-card');
+  if(eff === 'open'){
+    stateCard.classList.remove('show');
+    orderArea.style.display = 'block';
+    renderProducts();
+  } else {
+    const info = {
+      upcoming: ['⏳','本檔預購尚未開放',`預計於 ${CAMPAIGN.startTime||'近期'} 開放收單。你可以先往下看預計上架豆單（暫時無法下單），或到一般豆單逛逛。`],
+      paused:   ['⏸️','本檔目前暫停收單','勞闆正在盤點配額或調整批次資訊，稍後會再開放。已成功登記的客人不受影響。'],
+      sold_out: ['🎉','本檔已全數額滿，感謝支持！',`預計烘豆出貨：${CAMPAIGN.estShipDate||'確認後通知'}。開烘前會寄送「準備出貨通知信」，屆時歡迎補下一般豆合併出貨。`],
+      closed:   ['📦','本檔預購已截單',`預計烘豆出貨：${CAMPAIGN.estShipDate||'確認後通知'}。已登記的客人請留意 Email 通知信，出貨前仍可聯繫勞闆併單。`]
+    }[eff] || ['☕','目前未開放預購','暫時沒有進行中的預購檔期。'];
+    showState(eff, info[1], info[2], info[0]);
+    // 預告或額滿時仍讓客人看到豆款卡片（唯讀）
+    orderArea.style.display = (eff === 'upcoming' || eff === 'sold_out') ? 'block' : 'none';
+    if(orderArea.style.display === 'block') renderProducts();
+    updateBar();
+  }
+}
+
+function showState(eff, title, desc, icon){
+  const card = document.getElementById('state-card');
+  document.getElementById('state-icon').textContent = icon || '☕';
+  document.getElementById('state-title').textContent = title;
+  document.getElementById('state-desc').textContent = desc;
+  card.classList.add('show');
+}
+
+function loadPreorder(){
+  if(ALLOW_PREVIEW){
+    isPreviewMode = true;
+    const pb = document.getElementById('preview-bar');
+    pb.classList.add('show');
+    document.getElementById('preview-links').innerHTML = ['open','upcoming','paused','sold_out','closed']
+      .map(s=>`<a href="?preview=${s}" style="color:${s===PREVIEW_STATE?'#D8A252':'#fff'};margin-left:8px;text-decoration:none;font-weight:${s===PREVIEW_STATE?800:400}">${s}</a>`).join('');
+    applyPayload(makePreviewPayload(PREVIEW_STATE));
+    return;
+  }
+  fetch(GAS_URL+'?action=preorder',{cache:'no-store'})
+    .then(r=>r.json())
+    .then(applyPayload)
+    .catch(()=>{
+      document.getElementById('status-chip').className = 'status-chip closed';
+      document.getElementById('status-text').textContent = '連線失敗';
+      showState('closed','暫時無法讀取預購資料','請檢查網路後重新整理頁面，或直接私訊卡啡粉專詢問勞闆。','⚠️');
+      document.getElementById('order-area').style.display = 'none';
+    });
+}
+
+async function pollVersion(){
+  if(isPreviewMode || document.hidden) return;
+  try{
+    const r = await fetch(GAS_URL+'?action=preorderVersion',{cache:'no-store'});
+    const j = await r.json();
+    const v = Number(j && j.version) || 0;
+    if(v && v !== poVersion){
+      poVersion = v;
+      loadPreorder();
+    }
+  }catch(e){}
+}
+
+// ── 冪等單號（KAFE-PRE- 前綴）──
+let _oidCache = {};
+function orderIdFor(sig){
+  if(_oidCache[sig]) return _oidCache[sig];
+  let h1=0x811c9dc5, h2=0x01000193;
+  for(let i=0;i<sig.length;i++){
+    const c = sig.charCodeAt(i);
+    h1 = (h1 ^ c) * 16777619 >>> 0;
+    h2 = (h2 + c * (i + 7)) >>> 0;
+  }
+  const id = 'KAFE-PRE-' + h1.toString(36).toUpperCase() + '-' + h2.toString(36).toUpperCase();
+  _oidCache[sig] = id;
+  return id;
+}
+
+function handleCheckout(){
+  if(!CAMPAIGN || !CAMPAIGN.open){ alert('目前未開放預購送單'); return; }
+  const t = calcTotals();
+  if(!t.packs){ alert('請至少選擇一款預購商品'); return; }
+  const store = document.getElementById('inp-store').value.trim();
+  const storeCode = document.getElementById('inp-store-code').value.trim();
+  const storeAddr = document.getElementById('inp-store-addr').value.trim();
+  const name = document.getElementById('inp-name').value.trim();
+  const socialNick = document.getElementById('inp-social').value.trim();
+  const phone = document.getElementById('inp-phone').value.trim();
+  const email = document.getElementById('inp-email').value.trim();
+  const note = document.getElementById('inp-note').value.trim();
+  const mergePref = (document.querySelector('input[name="mergePref"]:checked')||{}).value || 'merge_regular';
+
+  if(!store || !storeCode){ alert('請搜尋並選擇 7-11 取貨門市'); return; }
+  if(!name){ alert('請填寫收件者真實姓名'); return; }
+  if(!socialNick){ alert('請填寫社群暱稱（FB / LINE / IG），方便勞闆聯繫併單與對帳'); return; }
+  if(!/^09\d{8}$/.test(phone)){ alert('請填寫正確手機號碼（09開頭10碼）'); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ alert('請填寫完整 Email 信箱'); return; }
+
+  const inv = { type: invType, carrierNum:'', certNum:'', loveCode:'', companyId:'', companyTitle:'' };
+  if(invType==='carrier'){
+    inv.carrierNum = document.getElementById('inp-carrier-num').value.trim().toUpperCase();
+    if(!/^\/[A-Z0-9+\-.]{7}$/i.test(inv.carrierNum)){ alert('手機條碼格式錯誤（例：/ABC+123）'); return; }
+  } else if(invType==='certificate'){
+    inv.certNum = document.getElementById('inp-cert-num').value.trim().toUpperCase();
+    if(!/^[A-Z]{2}\d{14}$/.test(inv.certNum)){ alert('自然人憑證格式錯誤'); return; }
+  } else if(invType==='donate'){
+    inv.loveCode = document.getElementById('inp-love-code').value.trim();
+    if(!/^\d{3,7}$/.test(inv.loveCode)){ alert('愛心碼為 3~7 碼數字'); return; }
+  } else if(invType==='company'){
+    inv.companyId = document.getElementById('inp-company-id').value.trim();
+    inv.companyTitle = document.getElementById('inp-company-title').value.trim();
+    if(!/^\d{8}$/.test(inv.companyId)){ alert('統一編號為 8 碼數字'); return; }
+    if(!inv.companyTitle){ alert('請填寫公司抬頭'); return; }
+  }
+
+  if(!document.getElementById('chk-agree').checked){
+    alert('請先勾選同意「預購須知」'); return;
+  }
+
+  const cartItems = PRODUCTS.filter(p=>Q[p.id]>0).map(p=>({id:p.id,qty:Q[p.id],name:p.name,unit:p.unit,price:p.price}));
+  pendingOrder = {
+    action: 'preorderOrder',
+    campaignId: CAMPAIGN.id,
+    name, socialNick, phone, email, store, storeCode, storeAddr, note, mergePref,
+    cartItems,
+    invoiceType: inv.type,
+    carrierNum: inv.carrierNum, certNum: inv.certNum, loveCode: inv.loveCode,
+    companyId: inv.companyId, companyTitle: inv.companyTitle,
+    orderId: ''
+  };
+  pendingOrder.orderId = orderIdFor(JSON.stringify([
+    CAMPAIGN.id, cartItems, name, socialNick, phone, email, storeCode, note, mergePref, inv
+  ]));
+  saveProfile(pendingOrder);
+
+  const prefLabels = { merge_regular:'準備出貨時補一般豆併單', merge_preorder:'併同檔期其他預購', no_merge:'不併單，獨立寄出' };
+  const invLabels = {
+    cloud:'雲端發票（寄 Email）', carrier:'手機條碼 '+inv.carrierNum,
+    certificate:'自然人憑證 '+inv.certNum, donate:'捐贈 '+inv.loveCode,
+    company:'統編 '+inv.companyId+' '+inv.companyTitle
+  };
+  let h = cartItems.map(i=>`<div class="order-line"><span>${esc(i.name)} (${esc(i.unit)}) × ${i.qty}</span><span>$${(i.price*i.qty).toLocaleString()}</span></div>`).join('');
+  h += `<div class="calc-box">
+    <div class="calc-row"><span>商品原價小計</span><span>$${t.rawSum.toLocaleString()}</span></div>
+    ${t.disc>0?`<div class="calc-row hit"><span>✓ 滿 $${t.discAmt.toLocaleString()} 九折</span><span>−$${t.disc.toLocaleString()}</span></div>`:''}
+    <div class="calc-row ${t.fr?'hit':''}"><span>7-11 運費</span><span>${t.fr?'免運費 🎉':'$'+t.ship}</span></div>
+  </div>`;
+  h += `<div class="order-total"><span>預估應付（${t.packs} 件）</span><span>$${t.total.toLocaleString()}</span></div>`;
+  if(t.rule === RULE_STANDARD){
+    h += `<div class="vip-hint">👑 若您是近 3 個月消費 TOP 20% VIP 老客，送出時系統會自動與滿額優惠擇優重算，實際金額以確認信為準。準備出貨前寄通知信時，亦可再補下一般豆併單。</div>`;
+  }
+  h += `<div class="order-recipient">
+    🏪 7-ELEVEN ${esc(store)} (${esc(storeCode)})<br>
+    👤 ${esc(name)} ｜ 💬 社群：${esc(socialNick)}<br>
+    📱 ${esc(phone)} ｜ ✉️ ${esc(email)}<br>
+    🔗 併單偏好：${esc(prefLabels[mergePref])}<br>
+    🧾 ${esc(invLabels[invType])}${note?'<br>📝 備註：'+esc(note):''}
+  </div>`;
+  document.getElementById('modal-body').innerHTML = h;
+  document.getElementById('btn-submit').disabled = false;
+  document.getElementById('btn-submit').textContent = isPreviewMode ? '🧪 預覽模式（模擬送出）' : '✓ 送出預購登記';
+  document.getElementById('modal').classList.add('show');
+}
+
+async function submitPreorder(){
+  if(submitting || !pendingOrder) return;
+  if(isPreviewMode){
+    document.getElementById('modal').classList.remove('show');
+    document.getElementById('succ-icon').textContent = '🧪';
+    document.getElementById('succ-title').textContent = '預覽模式模擬成功';
+    document.getElementById('succ-body').innerHTML = `這是本機預覽模式，沒有寫入 Google Sheets。<br>模擬單號：${esc(pendingOrder.orderId)}`;
+    document.getElementById('modal-success').classList.add('show');
+    return;
+  }
+  submitting = true;
+  const btn = document.getElementById('btn-submit');
+  btn.disabled = true;
+  btn.textContent = '登記中，請稍候…';
+  try{
+    const resp = await fetch(GAS_URL, {
+      method:'POST', mode:'cors',
+      headers:{'Content-Type':'text/plain'},
+      body: JSON.stringify(pendingOrder)
+    });
+    const res = await resp.json().catch(()=>({status:'error',message:'無法解析伺服器回應'}));
+    if(res.status === 'oversold'){
+      document.getElementById('modal').classList.remove('show');
+      const lines = (res.oversold||[]).map(o=>`・${o.name}：您要 ${o.requested} 件，目前剩餘 ${o.available} 件`).join('\n');
+      alert('不好意思，以下預購品項剛被搶走或配額不足：\n\n' + lines + '\n\n畫面已為您更新剩餘數量。');
+      loadPreorder();
+      submitting = false;
+      return;
+    }
+    if(res.status === 'closed'){
+      document.getElementById('modal').classList.remove('show');
+      alert(res.message || '本檔預購已結束或暫停收單');
+      loadPreorder();
+      submitting = false;
+      return;
+    }
+    if(res.status !== 'ok'){
+      throw new Error(res.message || '送出失敗');
+    }
+    document.getElementById('modal').classList.remove('show');
+    if(res.duplicate){
+      document.getElementById('succ-icon').textContent = '📬';
+      document.getElementById('succ-title').textContent = '這筆預購我們已經收到了';
+      document.getElementById('succ-body').innerHTML = `系統偵測到相同內容的預購登記，<b>沒有重複扣配額</b>。<br>單號：${esc(res.orderId||pendingOrder.orderId)}`;
+    } else {
+      document.getElementById('succ-icon').textContent = '💎';
+      document.getElementById('succ-title').textContent = '預購登記成功！已為您保留配額';
+      document.getElementById('succ-body').innerHTML =
+        `預購單號：<b>${esc(res.orderId||pendingOrder.orderId)}</b><br>` +
+        `預估應付金額：<b>$${Number(res.total||0).toLocaleString()}</b>（${esc(res.priceTier||'一般')}）<br>` +
+        `預計烘豆出貨：${esc(res.estShipDate||CAMPAIGN.estShipDate||'確認後通知')}<br><br>` +
+        `開烘前勞闆會寄送「準備出貨通知信」到您的信箱，<br>屆時想補一般豆可合併省運費；不補就直接純高價豆出貨 ☕`;
+    }
+    pendingOrder = null;
+    document.getElementById('modal-success').classList.add('show');
+  }catch(err){
+    alert('預購送出失敗：' + (err && err.message ? err.message : '網路異常') + '\n\n您的預購沒有成立，請稍後再試一次。');
+    submitting = false;
+    btn.disabled = false;
+    btn.textContent = '✓ 送出預購登記';
+  }
+}
+
+renderReturningBar();
+loadPreorder();
+loadStores();
+setInterval(pollVersion, 30000);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ pollVersion(); } });
+</script>
+</body>
+</html>
