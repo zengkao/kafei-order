@@ -319,13 +319,12 @@ body{
   <!-- 訂單查詢 -->
   <div class="cat-heading">📦 訂單狀態即時查詢</div>
 
-  <div class="lookup-section">
-    <div class="lookup-title">🔍 查單（輸入訂單時填的手機）</div>
-    <div class="lookup-row">
-      <input class="lookup-input" type="tel" id="inp-phone" placeholder="輸入手機號碼（例：0912345678）" maxlength="10" inputmode="numeric">
-      <button class="lookup-btn" id="btn-lookup" onclick="lookupOrder()">查詢</button>
-    </div>
-    <div class="lookup-result" id="lookup-result"></div>
+  <div class="lookup-section" style="text-align:left">
+    <div class="lookup-title">📜 查詢完整歷史訂單（已升級雙重驗證）</div>
+    <p style="font-size:13.5px;color:var(--ink-light);line-height:1.75;margin-bottom:14px">
+      為保護顧客個資，訂單查詢已搬遷至專屬頁面並升級為「<strong>手機號碼 ＋ 訂購 Email</strong>」雙重驗證。一次即可查看一般豆單、歸檔舊單、高價豆預購、併單紀錄與消費統計。
+    </p>
+    <a href="orders.html" class="lookup-btn" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none">前往查詢歷史訂單 →</a>
   </div>
 
   <!-- 品牌 2.0 與定價 -->
@@ -459,52 +458,11 @@ body{
 
   <div class="footer">
     KAFE' 卡啡 — 自家烘焙工作室 ｜ 回歸本質，去蕪存菁<br>
-    <a href="index.html">← 回到官網訂購單</a> ｜ <a href="about.html">關於卡啡 2.0（給老客戶的一封信）</a> ｜ <a href="contact.html">聯絡勞闆</a><br>
+    <a href="index.html">← 回到官網訂購單</a> ｜ <a href="orders.html">查詢歷史訂單</a> ｜ <a href="about.html">關於卡啡 2.0（給老客戶的一封信）</a> ｜ <a href="contact.html">聯絡勞闆</a><br>
     <span style="color:var(--ink-faint)">卡啡商行 ｜ 統一編號 91133731</span>
   </div>
 
 </main>
 
-<script>
-const GAS_URL="https://script.google.com/macros/s/AKfycbyWcAS56c83kq76RqX1llRjnqNyAhZeNqDpwUhVt4sC1LrVcUlJWKhYTDAxBoqHpHXi/exec";
-
-function lookupOrder(){
-  var phone=document.getElementById('inp-phone').value.trim().replace(/\D/g,'');
-  if(!/^09\d{8}$/.test(phone)){alert('請輸入正確的手機號碼（09開頭10碼）');return;}
-  var btn=document.getElementById('btn-lookup');
-  var box=document.getElementById('lookup-result');
-  btn.disabled=true;btn.innerHTML='<span class="spinner"></span>查詢中';
-  fetch(GAS_URL+'?action=orderStatus&phone='+phone)
-    .then(r=>r.json())
-    .then(data=>{
-      btn.disabled=false;btn.textContent='查詢';
-      if(!data.orders||!data.orders.length){
-        box.innerHTML='<div class="order-empty">查無此手機訂單紀錄<br><span style="font-size:11px">請確認下單時填寫的手機號碼是否正確</span></div>';
-      }else{
-        var h='';
-        data.orders.forEach(o=>{
-          var sc='s-pending',sl=o.status;
-          if(sl==='已匯出'){sc='s-exported';sl='已出貨';}
-          else if(sl==='已通知'){sc='s-notified';sl='已送達門市';}
-          else if(sl==='處理中'){sc='s-pending';}
-          h+='<div class="order-item">';
-          h+='<span class="order-status '+sc+'">'+sl+'</span> ';
-          h+='<strong>$'+o.total+'</strong><br>';
-          h+=o.items+'<br>';
-          h+='<span style="color:var(--ink-faint)">'+o.time+' ・ 7-11 '+o.store+'</span>';
-          h+='</div>';
-        });
-        box.innerHTML=h;
-      }
-      box.classList.add('show');
-    })
-    .catch(()=>{
-      btn.disabled=false;btn.textContent='查詢';
-      box.innerHTML='<div class="order-empty">查詢伺服器連線中，請稍後再試</div>';
-      box.classList.add('show');
-    });
-}
-document.getElementById('inp-phone').addEventListener('keydown',e=>{if(e.key==='Enter')lookupOrder();});
-</script>
 </body>
 </html>

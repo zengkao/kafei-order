@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RFEJXE7CET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RFEJXE7CET');</script>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>歷史訂單查詢 ｜ KAFE' 卡啡 2.0</title>
+<meta name="description" content="KAFE' 卡啡 2.0 顧客歷史訂單查詢中心。採手機號碼與訂購 Email 雙重驗證，可查詢一般豆單、歸檔舊單、高價豆預購與併單紀錄。">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F1EA;
+  --card:#FFFFFF;
+  --card-subtle:#FBF8F4;
+  --ink:#1F1713;
+  --ink-light:#5C4F46;
+  --ink-faint:#94857A;
+  --accent:#9E5F26;
+  --accent-mid:#B87333;
+  --gold:#D8A252;
+  --gold-soft:#FBF2E3;
+  --gold-border:#E9CFA2;
+  --green:#2E7D32;
+  --green-bg:#EBF5EC;
+  --green-border:#B9DFBC;
+  --amber:#9E5F26;
+  --amber-bg:#FFF4E3;
+  --amber-border:#F3CE9A;
+  --blue:#2B5B84;
+  --blue-bg:#EDF4FB;
+  --blue-border:#C1D7EC;
+  --red:#B84233;
+  --red-bg:#FDEEEA;
+  --red-border:#F0C2BC;
+  --border:#E5DAD0;
+  --border-light:#F1E9E0;
+  --shadow-sm:0 3px 14px rgba(31,23,19,.06);
+  --shadow-md:0 10px 28px rgba(31,23,19,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── Top Nav ── */
+.topnav{
+  background:#1A130E;
+  border-bottom:1px solid rgba(216,162,82,.22);
+  padding:11px 16px;
+}
+.topnav-inner{
+  max-width:740px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand-mini{
+  color:#FAF5EE;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:baseline;
+  gap:6px;
+  white-space:nowrap;
+}
+.brand-mini strong{font-family:'Playfair Display',serif;font-style:italic;font-size:21px;color:var(--gold)}
+.brand-mini span{font-size:13px;font-weight:700;letter-spacing:1.5px}
+.topnav-links{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.topnav-links a{
+  color:rgba(250,245,238,.82);
+  text-decoration:none;
+  font-size:12.5px;
+  font-weight:500;
+}
+.topnav-links a:hover{color:var(--gold)}
+
+/* ── Hero ── */
+.hero{
+  position:relative;
+  background:radial-gradient(circle at 50% -18%,#443124,#1B130E 78%);
+  padding:42px 20px 36px;
+  text-align:center;
+  color:#FAF5EE;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 50% 25%,rgba(216,162,82,.18),transparent 70%);
+}
+.hero *{position:relative}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:11px;
+  letter-spacing:2.4px;
+  color:var(--gold);
+  border:1px solid rgba(216,162,82,.42);
+  padding:4px 14px;
+  border-radius:99px;
+  margin-bottom:13px;
+}
+.hero h1{
+  font-family:'Playfair Display','Noto Sans TC',serif;
+  font-size:clamp(26px,5.2vw,35px);
+  font-weight:700;
+  line-height:1.25;
+  margin-bottom:9px;
+}
+.hero h1 span{color:var(--gold)}
+.hero-sub{
+  font-size:14px;
+  color:rgba(250,245,238,.8);
+  max-width:540px;
+  margin:0 auto;
+  line-height:1.75;
+}
+
+/* ── Container ── */
+.container{
+  max-width:740px;
+  margin:0 auto;
+  padding:18px 16px 64px;
+}
+
+.preview-bar{
+  display:none;
+  background:#2C2420;
+  color:#FAF5EE;
+  border-radius:12px;
+  padding:10px 14px;
+  font-size:12.5px;
+  margin-bottom:14px;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.preview-bar.show{display:flex}
+.preview-bar a{color:var(--gold);text-decoration:underline;font-weight:700}
+
+.test-mode-bar{
+  display:none;
+  background:#FDF0EE;
+  border:1.5px solid #E9B0A8;
+  color:#9A2F22;
+  border-radius:12px;
+  padding:9px 14px;
+  font-size:12.5px;
+  font-weight:700;
+  margin-bottom:14px;
+  text-align:center;
+}
+.test-mode-bar.show{display:block}
+
+/* ── Returning Profile Bar ── */
+.returning-bar{
+  display:none;
+  background:var(--gold-soft);
+  border:1.5px solid var(--gold-border);
+  border-radius:14px;
+  padding:13px 14px;
+  margin-bottom:14px;
+}
+.returning-bar.show{display:block}
+.rb-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.rb-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  border:none;
+  border-radius:10px;
+  padding:9px 14px;
+  background:var(--accent);
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  font-family:'Noto Sans TC',sans-serif;
+  cursor:pointer;
+  transition:background .15s;
+}
+.rb-btn:hover{background:#864E1D}
+.rb-btn.done{background:var(--green)}
+.rb-meta{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:12px;
+  color:#6A4519;
+  flex-wrap:wrap;
+}
+.rb-clear{
+  background:transparent;
+  border:none;
+  color:var(--accent);
+  text-decoration:underline;
+  font-size:12px;
+  cursor:pointer;
+  font-family:'Noto Sans TC',sans-serif;
+}
+
+/* ── Query Card ── */
+.query-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px 20px;
+  box-shadow:var(--shadow-sm);
+  margin-bottom:20px;
+}
+.qc-title{
+  font-size:16.5px;
+  font-weight:900;
+  margin-bottom:4px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.qc-desc{
+  font-size:13px;
+  color:var(--ink-light);
+  margin-bottom:16px;
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1.35fr;
+  gap:12px;
+  margin-bottom:14px;
+}
+.form-group label{
+  display:block;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:5px;
+}
+.form-group label .req{color:var(--red)}
+.form-input{
+  width:100%;
+  padding:11px 13px;
+  border:1.5px solid var(--border);
+  border-radius:11px;
+  font-size:15px;
+  font-family:'Noto Sans TC',sans-serif;
+  color:var(--ink);
+  background:var(--card-subtle);
+  transition:border-color .18s,background .18s,box-shadow .18s;
+}
+.form-input:focus{
+  outline:none;
+  border-color:var(--accent-mid);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(184,115,51,.14);
+}
+.btn-query{
+  width:100%;
+  padding:13px 18px;
+  border:none;
+  border-radius:12px;
+  background:var(--accent);
+  color:#fff;
+  font-size:15px;
+  font-weight:800;
+  font-family:'Noto Sans TC',sans-serif;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  transition:background .15s,transform .1s;
+}
+.btn-query:hover{background:#854E1E}
+.btn-query:active{transform:scale(.99)}
+.btn-query:disabled{background:var(--ink-faint);cursor:wait}
+.spinner{
+  width:15px;height:15px;
+  border:2px solid rgba(255,255,255,.4);
+  border-top-color:#fff;
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.privacy-box{
+  margin-top:14px;
+  padding:10px 12px;
+  border-radius:10px;
+  background:var(--card-subtle);
+  border:1px solid var(--border-light);
+  font-size:12px;
+  color:var(--ink-light);
+  line-height:1.65;
+  display:flex;
+  gap:8px;
+  align-items:flex-start;
+}
+.privacy-box a{color:var(--accent);font-weight:700;text-decoration:none}
+.privacy-box a:hover{text-decoration:underline}
+
+.alert-box{
+  display:none;
+  margin-top:14px;
+  padding:11px 14px;
+  border-radius:11px;
+  font-size:13.5px;
+  line-height:1.6;
+}
+.alert-box.show{display:block}
+.alert-box.error{background:var(--red-bg);border:1px solid var(--red-border);color:#8D2B20}
+.alert-box.info{background:var(--gold-soft);border:1px solid var(--gold-border);color:#6B4417}
+
+/* ── Results ── */
+#results-area{display:none}
+#results-area.show{display:block}
+
+.result-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.rh-title{
+  font-size:19px;
+  font-weight:900;
+  color:var(--ink);
+  line-height:1.3;
+}
+.rh-sub{
+  font-size:12.5px;
+  color:var(--ink-faint);
+  margin-top:2px;
+}
+.result-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.btn-ghost{
+  padding:8px 13px;
+  border-radius:10px;
+  border:1.5px solid var(--border);
+  background:#fff;
+  color:var(--ink-light);
+  font-size:12.5px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:'Noto Sans TC',sans-serif;
+  transition:border-color .15s,color .15s;
+}
+.btn-ghost:hover{border-color:var(--accent-mid);color:var(--accent)}
+
+/* KPI Summary */
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-bottom:10px;
+}
+.kpi-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:13px 14px;
+  box-shadow:var(--shadow-sm);
+}
+.kpi-label{font-size:11.5px;color:var(--ink-faint);font-weight:700}
+.kpi-val{
+  font-size:21px;
+  font-weight:900;
+  color:var(--ink);
+  margin-top:2px;
+  line-height:1.25;
+  font-variant-numeric:tabular-nums;
+}
+.kpi-val.accent{color:var(--accent)}
+.kpi-val.date{font-size:13.5px;margin-top:6px;line-height:1.45;white-space:pre-line}
+.kpi-sub{font-size:11px;color:var(--ink-faint);margin-top:3px}
+
+.summary-note{
+  display:none;
+  background:var(--card-subtle);
+  border:1px dashed var(--border);
+  border-radius:10px;
+  padding:8px 12px;
+  font-size:12px;
+  color:var(--ink-light);
+  margin-bottom:16px;
+}
+.summary-note.show{display:block}
+
+/* Filters */
+.filter-bar{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:13px 14px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow-sm);
+}
+.chip-row{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.f-chip{
+  padding:6px 12px;
+  border-radius:99px;
+  border:1.5px solid var(--border);
+  background:var(--card-subtle);
+  color:var(--ink-light);
+  font-size:12.5px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:'Noto Sans TC',sans-serif;
+  transition:all .15s;
+}
+.f-chip:hover{border-color:var(--accent-mid);color:var(--accent)}
+.f-chip.active{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:#FAF5EE;
+}
+.f-chip .cnt{
+  font-size:11px;
+  opacity:.75;
+  margin-left:3px;
+}
+.filter-controls{
+  display:grid;
+  grid-template-columns:140px 1fr;
+  gap:8px;
+}
+.filter-select,.filter-search{
+  width:100%;
+  padding:8px 11px;
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  font-size:13.5px;
+  font-family:'Noto Sans TC',sans-serif;
+  color:var(--ink);
+  background:var(--card-subtle);
+}
+.filter-select:focus,.filter-search:focus{
+  outline:none;
+  border-color:var(--accent-mid);
+  background:#fff;
+}
+.filter-count{
+  margin-top:8px;
+  font-size:12px;
+  color:var(--ink-faint);
+}
+
+/* Order Cards */
+.order-list{
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+.order-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px 18px;
+  box-shadow:var(--shadow-sm);
+  transition:border-color .15s,box-shadow .15s;
+  break-inside:avoid;
+}
+.order-card:hover{
+  border-color:#D8C2AC;
+  box-shadow:var(--shadow-md);
+}
+.order-card.is-muted{
+  background:#FCFBF9;
+  opacity:.88;
+}
+.oc-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--border-light);
+  margin-bottom:11px;
+}
+.oc-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:11.5px;
+  font-weight:800;
+  padding:3px 10px;
+  border-radius:99px;
+  border:1px solid transparent;
+  line-height:1.35;
+}
+.badge-src-regular{background:#F4EEE6;color:#5C4A3B;border-color:#E0D3C3}
+.badge-src-preorder{background:var(--gold-soft);color:#7D5218;border-color:var(--gold-border)}
+.badge-src-merged{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-border)}
+.badge-src-archive{background:#F2F2F0;color:#66605A;border-color:#DFDCD8}
+.badge-src-hold{background:#F8F1E7;color:#7A542B;border-color:#E5CEB0}
+
+.st-shipped{background:var(--green-bg);color:var(--green);border-color:var(--green-border)}
+.st-preparing,.st-po_ready{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-border)}
+.st-pending,.st-hold,.st-po_received,.st-other{background:#F5F0EA;color:#5C4F46;border-color:#DDD1C3}
+.st-merged,.st-po_merged,.st-po_transferred{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-border)}
+.st-cancelled,.st-returned,.st-voided{background:var(--red-bg);color:var(--red);border-color:var(--red-border)}
+
+.oc-time{
+  font-size:12.5px;
+  color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+
+.oc-items{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin-bottom:12px;
+}
+.oc-items li{
+  font-size:14px;
+  color:var(--ink);
+  font-weight:500;
+  padding-left:14px;
+  position:relative;
+  line-height:1.5;
+}
+.oc-items li::before{
+  content:'';
+  width:5px;height:5px;
+  border-radius:50%;
+  background:var(--accent-mid);
+  position:absolute;
+  left:2px;
+  top:9px;
+}
+
+.oc-grid{
+  display:grid;
+  grid-template-columns:1.15fr 1fr 1.15fr;
+  gap:10px;
+  background:var(--card-subtle);
+  border:1px solid var(--border-light);
+  border-radius:12px;
+  padding:11px 13px;
+}
+.og-k{font-size:11px;color:var(--ink-faint);font-weight:700;margin-bottom:2px}
+.og-v{font-size:13.5px;color:var(--ink);font-weight:700;line-height:1.45;word-break:break-word}
+.og-v.money{font-size:17px;color:var(--accent);font-weight:900;font-variant-numeric:tabular-nums}
+.og-sub{font-size:11.5px;color:var(--ink-light);margin-top:2px;line-height:1.45}
+.tier-tag{
+  display:inline-block;
+  margin-left:5px;
+  padding:1px 6px;
+  border-radius:5px;
+  font-size:10.5px;
+  font-weight:800;
+  background:var(--gold-soft);
+  color:#7D4E16;
+  border:1px solid var(--gold-border);
+  vertical-align:middle;
+}
+
+.merge-callout{
+  margin-top:10px;
+  padding:9px 12px;
+  border-radius:10px;
+  background:var(--blue-bg);
+  border:1px solid var(--blue-border);
+  color:#234A6D;
+  font-size:12.5px;
+  line-height:1.55;
+}
+.merge-callout strong{font-weight:800}
+
+.oc-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:10px;
+  font-size:12px;
+  color:var(--ink-faint);
+}
+.oid-wrap{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.oid-code{
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:11.5px;
+  color:var(--ink-light);
+  background:#F4EFE8;
+  padding:2px 7px;
+  border-radius:6px;
+}
+.btn-copy-oid{
+  border:1px solid var(--border);
+  background:#fff;
+  color:var(--ink-light);
+  font-size:11px;
+  font-weight:700;
+  padding:2px 8px;
+  border-radius:6px;
+  cursor:pointer;
+  font-family:'Noto Sans TC',sans-serif;
+}
+.btn-copy-oid:hover{border-color:var(--accent-mid);color:var(--accent)}
+.btn-copy-oid.copied{border-color:var(--green-border);background:var(--green-bg);color:var(--green)}
+
+/* Empty State */
+.empty-card{
+  background:var(--card);
+  border:1.5px dashed var(--border);
+  border-radius:16px;
+  padding:32px 20px;
+  text-align:center;
+  color:var(--ink-light);
+}
+.empty-card .em-icon{font-size:38px;margin-bottom:8px}
+.empty-card .em-title{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:6px}
+.empty-card p{font-size:13.5px;line-height:1.7;max-width:440px;margin:0 auto}
+.empty-card a{color:var(--accent);font-weight:700}
+
+/* CTA */
+.cta-card{
+  margin-top:22px;
+  background:radial-gradient(circle at 10% 0%,#3E2B1E,#1D150F 85%);
+  color:#FAF5EE;
+  border-radius:16px;
+  padding:20px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.cta-title{font-size:16.5px;font-weight:900;margin-bottom:3px}
+.cta-sub{font-size:12.5px;color:rgba(250,245,238,.78)}
+.cta-btns{display:flex;gap:8px;flex-wrap:wrap}
+.cta-btn{
+  text-decoration:none;
+  font-size:13px;
+  font-weight:800;
+  padding:9px 15px;
+  border-radius:99px;
+  white-space:nowrap;
+}
+.cta-btn.primary{background:var(--gold);color:#1D150F}
+.cta-btn.primary:hover{background:#E3B266}
+.cta-btn.secondary{border:1px solid rgba(250,245,238,.35);color:#FAF5EE}
+.cta-btn.secondary:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Footer */
+.footer{
+  text-align:center;
+  padding:32px 16px 24px;
+  font-size:12px;
+  color:var(--ink-faint);
+  line-height:1.85;
+}
+.footer a{color:var(--accent);text-decoration:none}
+.footer a:hover{text-decoration:underline}
+
+@media (max-width:640px){
+  .topnav-inner{flex-direction:column;align-items:flex-start;gap:6px}
+  .topnav-links{justify-content:flex-start;gap:11px}
+  .form-grid{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .filter-controls{grid-template-columns:1fr}
+  .oc-grid{grid-template-columns:1fr;gap:8px}
+  .cta-card{flex-direction:column;align-items:flex-start}
+}
+
+@media print{
+  body{background:#fff;color:#000}
+  .topnav,.hero::before,.preview-bar,.returning-bar,.query-card,.filter-bar,.result-actions,.btn-copy-oid,.cta-card,.footer-links{display:none!important}
+  .hero{background:#fff!important;color:#000!important;padding:10px 0 12px;border-bottom:2px solid #000}
+  .hero-badge{color:#000;border-color:#000}
+  .hero h1 span{color:#000}
+  .hero-sub{color:#333}
+  .container{max-width:100%;padding:10px 0}
+  .kpi-card,.order-card{box-shadow:none!important;border-color:#bbb!important}
+  .order-card.is-muted{opacity:1!important}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="brand-mini" href="index.html"><strong>KAFE'</strong><span>卡啡</span></a>
+    <div class="topnav-links">
+      <a href="index.html">當期一般豆單</a>
+      <a href="preorder.html">高價豆預購</a>
+      <a href="pour-over-lab.html">手沖實驗室</a>
+      <a href="how-to-choose.html">選豆指南</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-badge">📜 KAFE' 2.0 ｜ 顧客專屬查詢室</div>
+  <h1>歷史訂單 <span>查詢中心</span></h1>
+  <div class="hero-sub">同時核對訂購手機與 Email，一次查看一般豆單、歸檔舊單、高價豆預購與併單紀錄。</div>
+</header>
+
+<main class="container">
+
+  <div class="preview-bar" id="preview-bar">
+    <span>🧪 本機預覽模式：已載入範例歷史訂單（涵蓋一般／預購／併單／歸檔／取消等狀態），不會連線正式後端。</span>
+    <a href="orders.html">切回正常查詢畫面</a>
+  </div>
+
+  <div class="test-mode-bar" id="test-mode-bar">
+    🧪 目前連線為測試環境，僅顯示「訂單_測試／預購訂單_測試」資料。
+  </div>
+
+  <div class="returning-bar" id="returning-bar">
+    <div class="rb-top">
+      <button type="button" class="rb-btn" id="rb-fill">⚡ 一鍵帶入上次訂購資料</button>
+      <div class="rb-meta">
+        <span id="rb-last"></span>
+        <button type="button" class="rb-clear" id="rb-clear">清除本機紀錄</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="query-card" id="query-card">
+    <div class="qc-title">🔍 驗證身分並查詢訂單</div>
+    <div class="qc-desc">請輸入當時下單填寫的手機號碼與 Email（兩者須完全相符）。</div>
+    <form id="query-form" novalidate>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="inp-phone">手機號碼 <span class="req">*</span></label>
+          <input class="form-input" type="tel" id="inp-phone" placeholder="0912345678" maxlength="10" inputmode="numeric" autocomplete="tel" required>
+        </div>
+        <div class="form-group">
+          <label for="inp-email">訂購 Email <span class="req">*</span></label>
+          <input class="form-input" type="email" id="inp-email" placeholder="example@gmail.com" inputmode="email" autocomplete="email" required>
+        </div>
+      </div>
+      <button type="submit" class="btn-query" id="btn-query">
+        <span id="btn-query-text">查詢我的歷史訂單</span>
+      </button>
+    </form>
+
+    <div class="alert-box" id="alert-box" role="alert"></div>
+
+    <div class="privacy-box">
+      <span>🔒</span>
+      <div>
+        為保護顧客個資，系統已停用單憑手機號碼查詢，並對姓名、手機與發票號碼採部分遮罩，也不顯示收件地址與載具條碼。查詢結果不會儲存在您的裝置中。若為早期未填寫 Email 的舊單，歡迎私訊 <a href="https://www.facebook.com/kafe0422" target="_blank" rel="noopener">卡啡粉專</a> 由勞闆協助確認。
+      </div>
+    </div>
+  </section>
+
+  <section id="results-area" aria-live="polite">
+    <div class="result-header">
+      <div>
+        <div class="rh-title" id="rh-title">歷史訂單紀錄</div>
+        <div class="rh-sub" id="rh-sub"></div>
+      </div>
+      <div class="result-actions">
+        <button type="button" class="btn-ghost" id="btn-print">🖨 列印 / 存 PDF</button>
+        <button type="button" class="btn-ghost" id="btn-reset">🔄 換一組查詢</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">有效訂單數</div>
+        <div class="kpi-val" id="kpi-orders">0</div>
+        <div class="kpi-sub" id="kpi-orders-sub">一般 0・預購 0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">累計有效消費</div>
+        <div class="kpi-val accent" id="kpi-spent">$0</div>
+        <div class="kpi-sub">不含取消／退回／重複併單</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">累計訂購件數</div>
+        <div class="kpi-val" id="kpi-packs">0</div>
+        <div class="kpi-sub">有效訂單總包數／組數</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">訂購期間</div>
+        <div class="kpi-val date" id="kpi-span">—</div>
+        <div class="kpi-sub">首次 ～ 最近有效訂單</div>
+      </div>
+    </div>
+
+    <div class="summary-note" id="summary-note"></div>
+
+    <div class="filter-bar" id="filter-bar">
+      <div class="chip-row" id="chip-row"></div>
+      <div class="filter-controls">
+        <select class="filter-select" id="filter-year" aria-label="篩選年份">
+          <option value="">全部年份</option>
+        </select>
+        <input class="filter-search" type="search" id="filter-keyword" placeholder="搜尋品項名稱、單號或門市…">
+      </div>
+      <div class="filter-count" id="filter-count"></div>
+    </div>
+
+    <div class="order-list" id="order-list"></div>
+
+    <div class="cta-card">
+      <div>
+        <div class="cta-title">想再補一輪新鮮烘焙嗎？</div>
+        <div class="cta-sub">咖啡豆滿 $800 免運、滿 $1,400 免運再享 9 折；VIP 老客自動擇優。</div>
+      </div>
+      <div class="cta-btns">
+        <a class="cta-btn primary" href="index.html">逛逛當期一般豆單 →</a>
+        <a class="cta-btn secondary" href="preorder.html">💎 高價豆預購區</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    KAFE' 卡啡 — 自家烘焙工作室 ｜ 回歸本質，去蕪存菁<br>
+    <div class="footer-links">
+      7-ELEVEN 取貨付款 ｜ <a href="index.html">訂購首頁</a> ｜ <a href="preorder.html">高價豆預購</a> ｜ <a href="about.html">關於卡啡 2.0</a> ｜ <a href="faq.html">常見問題</a> ｜ <a href="contact.html">聯絡勞闆</a><br>
+      <a href="how-to-choose.html">選豆指南</a> ｜ <a href="pour-over-lab.html">手沖實驗室</a> ｜ <a href="special-process.html">關於特殊處理</a> ｜ <a href="reviews.html">顧客好評</a> ｜ <a href="gallery.html">相簿</a>
+    </div>
+    <span style="color:var(--ink-faint)">卡啡商行 ｜ 統一編號 91133731</span>
+  </footer>
+
+</main>
+
+<script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbyWcAS56c83kq76RqX1llRjnqNyAhZeNqDpwUhVt4sC1LrVcUlJWKhYTDAxBoqHpHXi/exec";
+const PROFILE_KEY = "kafei_customer_profile_v2";
+
+let currentData = null;
+let activeFilter = "all";
+let loading = false;
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#39;");
+}
+
+function fmtMoney(n){
+  return "$" + Number(n || 0).toLocaleString("zh-TW");
+}
+
+function readProfile(){
+  try{
+    const cur = localStorage.getItem(PROFILE_KEY);
+    if(cur) return JSON.parse(cur);
+    const old = localStorage.getItem("kafei_profile_v1");
+    if(old) return JSON.parse(old);
+    return null;
+  }catch(e){
+    return null;
+  }
+}
+
+function maskPhoneLocal(p){
+  const s = String(p || "").replace(/\D/g, "");
+  if(s.length >= 7) return s.slice(0, 4) + "***" + s.slice(-3);
+  return "***";
+}
+
+function maskNameLocal(n){
+  const s = String(n || "").trim();
+  if(!s) return "老朋友";
+  if(s.length === 1) return s;
+  if(s.length === 2) return s[0] + "*";
+  return s[0] + (s.length >= 4 ? "**" : "*") + s[s.length - 1];
+}
+
+function renderReturningBar(){
+  const p = readProfile();
+  const bar = document.getElementById("returning-bar");
+  if(!p || !p.phone || !p.email){
+    bar.classList.remove("show");
+    return;
+  }
+  bar.classList.add("show");
+  document.getElementById("rb-last").textContent =
+    "本機記憶：" + maskNameLocal(p.name) + "・" + maskPhoneLocal(p.phone);
+}
+
+function showAlert(kind, msg){
+  const box = document.getElementById("alert-box");
+  box.className = "alert-box show " + kind;
+  box.textContent = msg;
+}
+
+function clearAlert(){
+  const box = document.getElementById("alert-box");
+  box.className = "alert-box";
+  box.textContent = "";
+}
+
+function setLoading(isLoading){
+  loading = isLoading;
+  const btn = document.getElementById("btn-query");
+  btn.disabled = isLoading;
+  if(isLoading){
+    btn.innerHTML = '<span class="spinner"></span><span>核對並查詢中…</span>';
+  }else{
+    btn.innerHTML = '<span id="btn-query-text">查詢我的歷史訂單</span>';
+  }
+}
+
+function orderMatchesTab(o, tab){
+  if(tab === "all") return true;
+  if(tab === "regular") return o.source === "regular";
+  if(tab === "preorder") return o.source === "preorder";
+  if(tab === "open"){
+    return ["pending","preparing","hold","po_received","po_ready","other"].indexOf(o.statusCode) >= 0;
+  }
+  if(tab === "shipped") return o.statusCode === "shipped";
+  if(tab === "closed"){
+    return ["cancelled","returned","voided","merged","po_merged","po_transferred"].indexOf(o.statusCode) >= 0;
+  }
+  return true;
+}
+
+function getSourceBadge(o){
+  if(o.sheetTag === "merged_archive"){
+    return { cls:"badge-src-merged", text:"已併單封存" };
+  }
+  if(o.source === "preorder"){
+    return { cls:"badge-src-preorder", text:"💎 高價豆預購" };
+  }
+  if(o.sheetTag === "hold"){
+    return { cls:"badge-src-hold", text:"預購保留單" };
+  }
+  if(o.sheetTag === "archive"){
+    return { cls:"badge-src-archive", text:"歷史封存" };
+  }
+  return { cls:"badge-src-regular", text:"一般訂單" };
+}
+
+function getYearOfOrder(o){
+  const m = String(o.time || "").match(/^(\d{4})/);
+  return m ? m[1] : "";
+}
+
+function buildFilterChips(orders){
+  const defs = [
+    { key:"all",      label:"全部" },
+    { key:"regular",  label:"一般訂單" },
+    { key:"preorder", label:"高價豆預購" },
+    { key:"open",     label:"未出貨／處理中" },
+    { key:"shipped",  label:"已出貨" },
+    { key:"closed",   label:"併單／取消／退回" }
+  ];
+  const row = document.getElementById("chip-row");
+  row.innerHTML = defs.map(d => {
+    const cnt = orders.filter(o => orderMatchesTab(o, d.key)).length;
+    const act = activeFilter === d.key ? " active" : "";
+    return '<button type="button" class="f-chip' + act + '" data-tab="' + d.key + '">' +
+      esc(d.label) + '<span class="cnt">' + cnt + '</span></button>';
+  }).join("");
+  row.querySelectorAll(".f-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.getAttribute("data-tab");
+      renderOrders();
+      row.querySelectorAll(".f-chip").forEach(b => b.classList.toggle("active", b === btn));
+    });
+  });
+}
+
+function buildYearSelect(orders){
+  const years = [];
+  const seen = {};
+  orders.forEach(o => {
+    const y = getYearOfOrder(o);
+    if(y && !seen[y]){ seen[y] = true; years.push(y); }
+  });
+  years.sort((a, b) => b.localeCompare(a));
+  const sel = document.getElementById("filter-year");
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">全部年份</option>' +
+    years.map(y => '<option value="' + esc(y) + '">' + esc(y) + ' 年</option>').join("");
+  if(years.indexOf(prev) >= 0) sel.value = prev;
+}
+
+function renderOrderCard(o){
+  const src = getSourceBadge(o);
+  const stCls = "st-" + (o.statusCode || "other");
+  const itemParts = String(o.items || "")
+    .split(/[、]+/)
+    .map(s => s.trim())
+    .filter(Boolean);
+  const itemsHtml = itemParts.length
+    ? itemParts.map(it => "<li>" + esc(it) + "</li>").join("")
+    : "<li>（無品項明細）</li>";
+
+  const tierHtml = o.priceTier && o.priceTier !== "一般"
+    ? '<span class="tier-tag">' + esc(o.priceTier) + '</span>'
+    : "";
+
+  const invParts = [esc(o.invTypeLabel || "雲端發票"), esc(o.invStatus || "待開立")];
+  if(o.invNumberMasked) invParts.push("單號 " + esc(o.invNumberMasked));
+
+  let mergeHtml = "";
+  if(o.mergedInto){
+    if(o.statusCode === "po_transferred"){
+      mergeHtml = '<div class="merge-callout">🔗 本預購單已轉入正式出貨單 <strong>' + esc(o.mergedInto) + '</strong>，金額已於主單計算（不重複累計）。</div>';
+    }else{
+      mergeHtml = '<div class="merge-callout">🔗 已併入主單 <strong>' + esc(o.mergedInto) + '</strong>（品項與運費統一於主單結算，不重複累計）。</div>';
+    }
+  }
+
+  const campaignHtml = o.campaignId
+    ? '<span style="color:var(--accent);font-weight:700">檔期 ' + esc(o.campaignId) + '</span>'
+    : "";
+
+  const oidHtml = o.orderId
+    ? '<span class="oid-code">' + esc(o.orderId) + '</span>' +
+      '<button type="button" class="btn-copy-oid" data-oid="' + esc(o.orderId) + '">複製單號</button>'
+    : '<span>（舊版無訂單編號）</span>';
+
+  const muted = o.countsAsValid ? "" : " is-muted";
+
+  return (
+    '<article class="order-card' + muted + '">' +
+      '<div class="oc-top">' +
+        '<div class="oc-badges">' +
+          '<span class="badge ' + src.cls + '">' + esc(src.text) + '</span>' +
+          '<span class="badge ' + esc(stCls) + '">' + esc(o.statusLabel || "狀態確認中") + '</span>' +
+        '</div>' +
+        '<div class="oc-time">' + esc(o.time || "時間未記錄") + '</div>' +
+      '</div>' +
+      '<ul class="oc-items">' + itemsHtml + '</ul>' +
+      '<div class="oc-grid">' +
+        '<div>' +
+          '<div class="og-k">應付金額' + (o.packs ? '（共 ' + esc(o.packs) + ' 件）' : '') + '</div>' +
+          '<div class="og-v money">' + esc(fmtMoney(o.total)) + tierHtml + '</div>' +
+          '<div class="og-sub">商品 ' + esc(fmtMoney(o.subtotal)) + '・運費 ' + esc(fmtMoney(o.shipping)) + '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="og-k">取貨門市</div>' +
+          '<div class="og-v">' + (o.store ? '7-ELEVEN ' + esc(o.store) : '—') + '</div>' +
+          (campaignHtml ? '<div class="og-sub">' + campaignHtml + '</div>' : '') +
+        '</div>' +
+        '<div>' +
+          '<div class="og-k">電子發票</div>' +
+          '<div class="og-v" style="font-size:12.8px">' + esc(o.invStatus || "待開立") + '</div>' +
+          '<div class="og-sub">' + invParts.join("・") + '</div>' +
+        '</div>' +
+      '</div>' +
+      mergeHtml +
+      '<div class="oc-foot">' +
+        '<div class="oid-wrap">單號：' + oidHtml + '</div>' +
+        '<div>' + (o.sheetTag === "archive" ? '已歸檔歷史資料' : (o.sheetTag === "merged_archive" ? '併單備份紀錄' : '')) + '</div>' +
+      '</div>' +
+    '</article>'
+  );
+}
+
+function renderOrders(){
+  if(!currentData) return;
+  const allOrders = currentData.orders || [];
+  const year = document.getElementById("filter-year").value;
+  const kw = document.getElementById("filter-keyword").value.trim().toLowerCase();
+
+  const filtered = allOrders.filter(o => {
+    if(!orderMatchesTab(o, activeFilter)) return false;
+    if(year && getYearOfOrder(o) !== year) return false;
+    if(kw){
+      const hay = [o.items, o.orderId, o.store, o.campaignId, o.mergedInto, o.statusLabel]
+        .join(" ").toLowerCase();
+      if(hay.indexOf(kw) === -1) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("filter-count").textContent =
+    "符合篩選：" + filtered.length + " 筆（畫面共載入 " + allOrders.length + " 筆）";
+
+  const list = document.getElementById("order-list");
+  if(!filtered.length){
+    list.innerHTML =
+      '<div class="empty-card">' +
+        '<div class="em-icon">🔎</div>' +
+        '<div class="em-title">沒有符合條件的訂單</div>' +
+        '<p>試著切換上方狀態分類、年份或清除搜尋關鍵字。</p>' +
+      '</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(renderOrderCard).join("");
+  list.querySelectorAll(".btn-copy-oid").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const oid = btn.getAttribute("data-oid") || "";
+      if(!oid) return;
+      const done = () => {
+        btn.classList.add("copied");
+        btn.textContent = "✓ 已複製";
+        setTimeout(() => { btn.classList.remove("copied"); btn.textContent = "複製單號"; }, 1800);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(oid).then(done).catch(() => fallbackCopy(oid, done));
+      }else{
+        fallbackCopy(oid, done);
+      }
+    });
+  });
+}
+
+function fallbackCopy(text, cb){
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+  cb();
+}
+
+function renderResults(data){
+  currentData = data;
+  activeFilter = "all";
+  document.getElementById("filter-keyword").value = "";
+  document.getElementById("test-mode-bar").classList.toggle("show", !!data.testMode);
+
+  const area = document.getElementById("results-area");
+  const orders = data.orders || [];
+
+  if(!orders.length){
+    area.classList.remove("show");
+    showAlert("info", "查無符合此組「手機號碼＋Email」的訂單紀錄。請確認是否與下單時填寫完全一致；若為早期未填 Email 的舊單，歡迎私訊卡啡粉專由勞闆協助查詢。");
+    return;
+  }
+
+  clearAlert();
+  const s = data.summary || {};
+  document.getElementById("rh-title").textContent = (data.maskedName || "顧客") + " 的歷史訂單";
+  document.getElementById("rh-sub").textContent =
+    "驗證手機：" + (data.maskedPhone || "—") + " ｜ 共找到 " + (data.totalMatched || orders.length) + " 筆紀錄（最新在前）";
+
+  document.getElementById("kpi-orders").textContent = String(s.validOrders || 0) + " 筆";
+  document.getElementById("kpi-orders-sub").textContent =
+    "一般 " + (s.regularOrders || 0) + "・預購 " + (s.preorderOrders || 0);
+  document.getElementById("kpi-spent").textContent = fmtMoney(s.totalSpent || 0);
+  document.getElementById("kpi-packs").textContent = String(s.totalPacks || 0) + " 件";
+  document.getElementById("kpi-span").textContent =
+    s.firstOrderDate ? (s.firstOrderDate + (s.lastOrderDate && s.lastOrderDate !== s.firstOrderDate ? "\n～ " + s.lastOrderDate : "")) : "—";
+
+  const notes = [];
+  if(s.mergedCount > 0) notes.push("另有 " + s.mergedCount + " 筆併單／轉單紀錄已於主單統一計算（不重複計費）");
+  if(s.inactiveCount > 0) notes.push(s.inactiveCount + " 筆已取消／未領退回／已作廢未計入消費合計");
+  if(data.truncated) notes.push("歷史紀錄超過 100 筆，畫面顯示最新 100 筆（上方統計為全量計算）");
+  const noteEl = document.getElementById("summary-note");
+  if(notes.length){
+    noteEl.textContent = "ℹ️ " + notes.join("；") + "。";
+    noteEl.classList.add("show");
+  }else{
+    noteEl.classList.remove("show");
+  }
+
+  buildFilterChips(orders);
+  buildYearSelect(orders);
+  renderOrders();
+
+  area.classList.add("show");
+  area.scrollIntoView({ behavior:"smooth", block:"start" });
+}
+
+async function handleSubmit(e){
+  if(e) e.preventDefault();
+  if(loading) return;
+
+  const phone = document.getElementById("inp-phone").value.replace(/\D/g, "");
+  const email = document.getElementById("inp-email").value.trim().toLowerCase();
+
+  if(!/^09\d{8}$/.test(phone)){
+    showAlert("error", "請輸入正確的手機號碼（09 開頭共 10 碼）。");
+    document.getElementById("inp-phone").focus();
+    return;
+  }
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    showAlert("error", "請輸入正確的訂購 Email。");
+    document.getElementById("inp-email").focus();
+    return;
+  }
+
+  clearAlert();
+  setLoading(true);
+  try{
+    const resp = await fetch(GAS_URL, {
+      method:"POST",
+      mode:"cors",
+      headers:{"Content-Type":"text/plain"},
+      body: JSON.stringify({ action:"orderHistory", phone:phone, email:email })
+    });
+    const res = await resp.json().catch(() => ({ status:"error", message:"伺服器回應格式異常，請稍後再試。" }));
+    if(res.status === "rate_limited"){
+      document.getElementById("results-area").classList.remove("show");
+      showAlert("error", res.message || "嘗試次數過多，請稍後再試。");
+      return;
+    }
+    if(res.status !== "ok"){
+      document.getElementById("results-area").classList.remove("show");
+      showAlert("error", res.message || "查詢失敗，請稍後再試。");
+      return;
+    }
+    renderResults(res);
+  }catch(err){
+    document.getElementById("results-area").classList.remove("show");
+    showAlert("error", "目前無法連線至查詢伺服器，請確認網路後再試一次。");
+  }finally{
+    setLoading(false);
+  }
+}
+
+function getSamplePayload(){
+  return {
+    status:"ok",
+    maskedName:"王*明",
+    maskedPhone:"0912***678",
+    testMode:false,
+    totalMatched:8,
+    truncated:false,
+    summary:{
+      validOrders:5,
+      totalSpent:6764,
+      totalPacks:14,
+      regularOrders:4,
+      preorderOrders:1,
+      mergedCount:2,
+      inactiveCount:1,
+      firstOrderDate:"2025/09/18",
+      lastOrderDate:"2026/12/28"
+    },
+    orders:[
+      {
+        orderId:"KAFE-20261228-A1",
+        source:"regular", sheetTag:"active",
+        time:"2026/12/28 21:15", timestampMs:1798463700000,
+        items:"衣索比亞 耶加雪菲 果丁丁 水洗(半磅)×2、巴拿馬 翡翠莊園 綠標藝伎(100g)×1",
+        packs:3, subtotal:1580, shipping:0, total:1580, priceTier:"VIP9折",
+        store:"松德門市", statusCode:"pending", statusLabel:"未出貨（待安排烘焙出貨）",
+        countsAsValid:true, invTypeLabel:"雲端發票（Email）", invStatus:"待開立", invNumberMasked:"",
+        campaignId:"", mergedInto:""
+      },
+      {
+        orderId:"KAFE-MRG-20261220-1",
+        source:"regular", sheetTag:"active",
+        time:"2026/12/20 19:40", timestampMs:1797766800000,
+        items:"哥倫比亞 希望莊園 粉紅波旁(100g)×2、宏都拉斯 荔枝蘭姆桶(半磅)×2",
+        packs:4, subtotal:1680, shipping:0, total:1680, priceTier:"滿1400九折",
+        store:"松德門市", statusCode:"preparing", statusLabel:"準備出貨中（已建立賣貨便資料）",
+        countsAsValid:true, invTypeLabel:"手機條碼載具", invStatus:"待開立", invNumberMasked:"",
+        campaignId:"", mergedInto:""
+      },
+      {
+        orderId:"KAFE-PRE-20261215-7",
+        source:"preorder", sheetTag:"preorder",
+        time:"2026/12/15 22:05", timestampMs:1797343500000,
+        items:"哥倫比亞 希望莊園 粉紅波旁(100g)×2",
+        packs:2, subtotal:900, shipping:0, total:900, priceTier:"滿800免運",
+        store:"松德門市", statusCode:"po_merged", statusLabel:"已併單，準備出貨中",
+        countsAsValid:false, invTypeLabel:"手機條碼載具", invStatus:"轉出貨後開立", invNumberMasked:"",
+        campaignId:"PRE-202612-A", mergedInto:"KAFE-MRG-20261220-1"
+      },
+      {
+        orderId:"KAFE-20261218-B9",
+        source:"regular", sheetTag:"merged_archive",
+        time:"2026/12/18 14:12", timestampMs:1797574320000,
+        items:"宏都拉斯 荔枝蘭姆桶(半磅)×2",
+        packs:2, subtotal:780, shipping:38, total:818, priceTier:"一般",
+        store:"松德門市", statusCode:"merged", statusLabel:"已併入主單出貨",
+        countsAsValid:false, invTypeLabel:"手機條碼載具", invStatus:"已併入主單", invNumberMasked:"",
+        campaignId:"", mergedInto:"KAFE-MRG-20261220-1"
+      },
+      {
+        orderId:"KAFE-PRE-20261226-3",
+        source:"preorder", sheetTag:"preorder",
+        time:"2026/12/26 20:30", timestampMs:1798288200000,
+        items:"衣索比亞 古吉 牡丹 日曬 競標批次(100g)×1",
+        packs:1, subtotal:680, shipping:38, total:718, priceTier:"一般",
+        store:"市府門市", statusCode:"po_ready", statusLabel:"預購準備出貨中（可補下一般豆併單）",
+        countsAsValid:true, invTypeLabel:"雲端發票（Email）", invStatus:"轉出貨後開立", invNumberMasked:"",
+        campaignId:"PRE-202612-A", mergedInto:""
+      },
+      {
+        orderId:"KAFE-20261011-C2",
+        source:"regular", sheetTag:"active",
+        time:"2026/10/11 10:20", timestampMs:1791685200000,
+        items:"瓜地馬拉 花神 水洗(半磅)×2、浸泡式茶包咖啡 50包家庭袋×1",
+        packs:3, subtotal:1360, shipping:0, total:1360, priceTier:"滿800免運",
+        store:"松德門市", statusCode:"shipped", statusLabel:"已出貨（屆時請留意 7-11 到店簡訊）",
+        countsAsValid:true, invTypeLabel:"雲端發票（Email）", invStatus:"已開立", invNumberMasked:"KL-****8421",
+        campaignId:"", mergedInto:""
+      },
+      {
+        orderId:"KAFE-20260705-D4",
+        source:"regular", sheetTag:"active",
+        time:"2026/07/05 16:45", timestampMs:1783241100000,
+        items:"巴西 喜拉朵 半日曬(半磅)×1",
+        packs:1, subtotal:380, shipping:38, total:418, priceTier:"一般",
+        store:"松德門市", statusCode:"cancelled", statusLabel:"已取消",
+        countsAsValid:false, invTypeLabel:"雲端發票（Email）", invStatus:"已作廢（訂單取消）", invNumberMasked:"JK-****1109",
+        campaignId:"", mergedInto:""
+      },
+      {
+        orderId:"",
+        source:"regular", sheetTag:"archive",
+        time:"2025/09/18 23:10", timestampMs:1758208200000,
+        items:"肯亞 AA 水洗(半磅)×2、新鮮手包耳掛 5入×1",
+        packs:3, subtotal:1426, shipping:0, total:1426, priceTier:"",
+        store:"松德門市", statusCode:"shipped", statusLabel:"已出貨（屆時請留意 7-11 到店簡訊）",
+        countsAsValid:true, invTypeLabel:"雲端發票（Email）", invStatus:"已開立", invNumberMasked:"AB-****5678",
+        campaignId:"", mergedInto:""
+      }
+    ]
+  };
+}
+
+document.getElementById("query-form").addEventListener("submit", handleSubmit);
+document.getElementById("filter-year").addEventListener("change", renderOrders);
+document.getElementById("filter-keyword").addEventListener("input", renderOrders);
+document.getElementById("btn-print").addEventListener("click", () => window.print());
+document.getElementById("btn-reset").addEventListener("click", () => {
+  currentData = null;
+  document.getElementById("results-area").classList.remove("show");
+  document.getElementById("order-list").innerHTML = "";
+  document.getElementById("test-mode-bar").classList.remove("show");
+  clearAlert();
+  document.getElementById("query-card").scrollIntoView({ behavior:"smooth", block:"start" });
+});
+
+document.getElementById("rb-fill").addEventListener("click", () => {
+  const p = readProfile();
+  if(!p) return;
+  if(p.phone) document.getElementById("inp-phone").value = String(p.phone).replace(/\D/g, "").slice(0, 10);
+  if(p.email) document.getElementById("inp-email").value = String(p.email).trim();
+  const btn = document.getElementById("rb-fill");
+  btn.classList.add("done");
+  btn.textContent = "✓ 已帶入手機與 Email";
+  setTimeout(() => { btn.classList.remove("done"); btn.textContent = "⚡ 一鍵帶入上次訂購資料"; }, 1800);
+});
+
+document.getElementById("rb-clear").addEventListener("click", () => {
+  try{
+    localStorage.removeItem(PROFILE_KEY);
+    localStorage.removeItem("kafei_profile_v1");
+  }catch(e){}
+  document.getElementById("returning-bar").classList.remove("show");
+});
+
+renderReturningBar();
+
+if(new URLSearchParams(location.search).get("preview") === "sample"){
+  document.getElementById("preview-bar").classList.add("show");
+  document.getElementById("inp-phone").value = "0912345678";
+  document.getElementById("inp-email").value = "demo@example.com";
+  renderResults(getSamplePayload());
+}
+</script>
+</body>
+</html>
